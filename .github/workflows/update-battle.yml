@@ -1,0 +1,46 @@
+name: Update Pain vs Sung Jin-Woo Battle SVG
+
+on:
+  schedule:
+    # Runs every 6 hours to keep real-time GitHub war stats fresh
+    - cron: '0 */6 * * *'
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - 'scripts/generate-battle.mjs'
+      - '.github/workflows/update-battle.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  update-battle:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Generate Anime HUD Suite
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_USERNAME: ${{ github.repository_owner }}
+        run: node scripts/generate-battle.mjs
+
+      - name: Commit and push updated SVGs
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: update Pain vs Sung Jin-Woo live GitHub HUD"
+            git push
+          else
+            echo "No changes to commit."
+          fi

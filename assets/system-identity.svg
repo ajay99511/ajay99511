@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 265" width="1200" height="265" role="img" aria-label="System Identity and Active Quests HUD">
+  <defs>
+    <linearGradient id="idBg" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#09030a"/>
+      <stop offset="50%" stop-color="#0a0818"/>
+      <stop offset="100%" stop-color="#030612"/>
+    </linearGradient>
+    <linearGradient id="idCardLeft" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#150712" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#070510" stop-opacity="0.98"/>
+    </linearGradient>
+    <linearGradient id="idCardRight" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#050b1f" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#040614" stop-opacity="0.98"/>
+    </linearGradient>
+    <filter id="idGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="2.5" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <style>
+    .h { font-family: 'Segoe UI', system-ui, sans-serif; font-weight: 800; letter-spacing: 1.4px; }
+    .b { font-family: 'Segoe UI', system-ui, sans-serif; font-weight: 500; }
+    .m { font-family: 'JetBrains Mono', 'Fira Code', monospace; }
+  </style>
+
+  <rect x="4" y="4" width="1192" height="257" rx="16" fill="url(#idBg)" stroke="#334155" stroke-width="1.2"/>
+
+  <!-- LEFT MODULE: RINNEGAN // ENGINEERING PHILOSOPHY -->
+  <polygon points="24,20 568,20 584,36 584,230 568,245 24,245 14,235 14,30" fill="url(#idCardLeft)" stroke="#f43f5e" stroke-width="1.5"/>
+  <rect x="28" y="34" width="6" height="22" rx="2" fill="#f43f5e" filter="url(#idGlow)"/>
+  <text x="44" y="50" fill="#fb7185" font-size="14" class="m" font-weight="700">[RINNEGAN // CORE PHILOSOPHY]</text>
+  <text x="566" y="49" text-anchor="end" fill="#c084fc" font-size="11" class="m">CLASS: AI SYSTEMS</text>
+
+  <text x="32" y="88" fill="#f8fafc" font-size="14.5" class="b">CS graduate &amp; Software Engineer specializing in <tspan fill="#fb7185" font-weight="700">LLM systems</tspan>,</text>
+  <text x="32" y="112" fill="#f8fafc" font-size="14.5" class="b"><tspan fill="#c084fc" font-weight="700">autonomous agents</tspan>, and <tspan fill="#38bdf8" font-weight="700">resilient full-stack architectures</tspan>.</text>
+
+  <text x="32" y="152" fill="#cbd5e1" font-size="13.5" class="b">I care less about "calling an API" and more about <tspan fill="#f8fafc" font-weight="700">how models work</tspan></text>
+  <text x="32" y="176" fill="#cbd5e1" font-size="13.5" class="b"><tspan fill="#f8fafc" font-weight="700">under the hood</tspan>, how they are orchestrated, and how they behave in prod.</text>
+
+  <rect x="32" y="200" width="530" height="28" rx="6" fill="#1f0a18" stroke="#f43f5e" stroke-opacity="0.45"/>
+  <text x="46" y="218" fill="#fda4af" font-size="11.5" class="m">DOMAIN: Transformer Math · Agentic Orchestration · Production Systems</text>
+
+  <!-- RIGHT MODULE: [SYSTEM] // ACTIVE QUESTS -->
+  <polygon points="616,20 1176,20 1186,30 1186,235 1176,245 616,245 600,230 600,36" fill="url(#idCardRight)" stroke="#38bdf8" stroke-width="1.5"/>
+  <rect x="616" y="34" width="6" height="22" rx="2" fill="#38bdf8" filter="url(#idGlow)"/>
+  <text x="632" y="50" fill="#38bdf8" font-size="14" class="m" font-weight="700">[SYSTEM // ACTIVE QUESTS]</text>
+  <text x="1168" y="49" text-anchor="end" fill="#a855f7" font-size="11" class="m">LVL 234 · @ajay99511</text>
+
+  <circle cx="626" cy="85" r="4" fill="#38bdf8"/>
+  <text x="640" y="90" fill="#f8fafc" font-size="13.5" class="b"><tspan fill="#38bdf8" font-weight="700">LLM Internals:</tspan> Attention scoring, KV caching &amp; efficient decoding</text>
+
+  <circle cx="626" cy="121" r="4" fill="#a855f7"/>
+  <text x="640" y="126" fill="#f8fafc" font-size="13.5" class="b"><tspan fill="#c084fc" font-weight="700">Hybrid Architectures:</tspan> Transformers + Mamba/SSM for long-context</text>
+
+  <circle cx="626" cy="157" r="4" fill="#38bdf8"/>
+  <text x="640" y="162" fill="#f8fafc" font-size="13.5" class="b"><tspan fill="#38bdf8" font-weight="700">Agentic Orchestration:</tspan> Tool-use, memory routing &amp; JSON supervisors</text>
+
+  <circle cx="626" cy="193" r="4" fill="#34d399"/>
+  <text x="640" y="198" fill="#f8fafc" font-size="13.5" class="b"><tspan fill="#34d399" font-weight="700">AI-Native Backends:</tspan> FastAPI + vector DBs + latency-budgeted queues</text>
+
+  <line x1="618" y1="224" x2="1166" y2="224" stroke="#38bdf8" stroke-opacity="0.25" stroke-dasharray="4 4"/>
+  <text x="618" y="237" fill="#7dd3fc" font-size="10.5" class="m">STATUS: ACTIVE  •  SHADOWS: 577  •  PATHS: 6/6</text>
+</svg>
