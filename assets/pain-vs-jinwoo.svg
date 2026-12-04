@@ -465,7 +465,7 @@
       <rect x="0" y="0" width="1152" height="80" rx="12" fill="url(#hudGlass)" stroke="#334155" stroke-width="1.2"/>
 
       <text x="22" y="24" fill="#f8fafc" font-size="12" class="mono">⚡ ARISE // 719 Shadow Soldiers deployed (719 commits, 0d streak) vs 28 Chibaku nodes.</text>
-      <text x="1130" y="24" text-anchor="end" fill="#94a3b8" font-size="10.5" class="mono">SYNCED: 2026-12-04 07:37 UTC</text>
+      <text x="1130" y="24" text-anchor="end" fill="#94a3b8" font-size="10.5" class="mono">SYNCED: 2026-12-04 20:30 UTC</text>
 
       <g transform="translate(22, 38)">
         <rect x="0" y="0" width="175" height="28" rx="6" fill="#1e293b" fill-opacity="0.7" stroke="#fb7185" stroke-opacity="0.5"/>
