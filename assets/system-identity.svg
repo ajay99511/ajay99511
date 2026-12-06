@@ -60,5 +60,5 @@
   <text x="640" y="198" fill="#f8fafc" font-size="13.5" class="b"><tspan fill="#34d399" font-weight="700">Security &amp; Quality:</tspan> AES-256-GCM, TLS TOFU pinning, RLS, ADRs</text>
 
   <line x1="618" y1="224" x2="1166" y2="224" stroke="#38bdf8" stroke-opacity="0.25" stroke-dasharray="4 4"/>
-  <text x="618" y="237" fill="#7dd3fc" font-size="10.5" class="m">STATUS: ACTIVE  •  SHADOWS: 742  •  PATHS: 4/6</text>
+  <text x="618" y="237" fill="#7dd3fc" font-size="10.5" class="m">STATUS: ACTIVE  •  SHADOWS: 743  •  PATHS: 4/6</text>
 </svg>
