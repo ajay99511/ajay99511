@@ -27,7 +27,7 @@
 
 <div align="center">
 
-### `02 // AI, ML & KNOWLEDGE SYSTEMS`
+### `02. AI, ML & KNOWLEDGE SYSTEMS`
 
 <table>
   <tr>
@@ -58,7 +58,7 @@
 
 <br/>
 
-### `03 // FLAGSHIP MOBILE & DESKTOP PRODUCTS`
+### `03. FLAGSHIP MOBILE & DESKTOP PRODUCTS`
 
 <table>
   <tr>
@@ -99,7 +99,7 @@
 
 <br/>
 
-### `04 // FULL-STACK WEB & REAL-TIME SYSTEMS`
+### `04. FULL-STACK WEB & REAL-TIME SYSTEMS`
 
 <table>
   <tr>
@@ -140,7 +140,7 @@
 
 <br/>
 
-### `05 // ARCHITECTURE & DESIGN PATTERNS MATRIX`
+### `05. ARCHITECTURE & DESIGN PATTERNS MATRIX`
 
 > High-level engineering overview across original repositories (excluding upstream forks).
 
@@ -164,7 +164,7 @@
 
 <br/>
 
-### `06 // HIGH-LEVEL SYSTEM ARCHITECTURE SNAPSHOTS`
+### `06. HIGH-LEVEL SYSTEM ARCHITECTURE SNAPSHOTS`
 
 <details>
 <summary><b>🎬 FilmRave — Multi-Client + NestJS Modular Monolith + Cloud Run</b></summary>
