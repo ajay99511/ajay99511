@@ -377,18 +377,18 @@
         <circle r="2" fill="#fb7185"/>
       </g>
       <g transform="translate(405, 390)">
-        <circle r="9" fill="#09040f" stroke="#f43f5e" stroke-width="1.4">
+        <circle r="9" fill="#09040f" stroke="#334155" stroke-width="1.4">
           <animate attributeName="r" values="8;10.5;8" dur="2.6s" begin="1.20s" repeatCount="indefinite"/>
         </circle>
-        <circle r="4.5" fill="none" stroke="#c084fc" stroke-width="0.9"/>
-        <circle r="2" fill="#fb7185"/>
+        <circle r="4.5" fill="none" stroke="#334155" stroke-width="0.9"/>
+        <circle r="2" fill="#475569"/>
       </g>
       <g transform="translate(365, 435)">
-        <circle r="9" fill="#09040f" stroke="#f43f5e" stroke-width="1.4">
+        <circle r="9" fill="#09040f" stroke="#334155" stroke-width="1.4">
           <animate attributeName="r" values="8;10.5;8" dur="2.6s" begin="1.50s" repeatCount="indefinite"/>
         </circle>
-        <circle r="4.5" fill="none" stroke="#c084fc" stroke-width="0.9"/>
-        <circle r="2" fill="#fb7185"/>
+        <circle r="4.5" fill="none" stroke="#334155" stroke-width="0.9"/>
+        <circle r="2" fill="#475569"/>
       </g></g>
 
     <g>
@@ -415,20 +415,20 @@
     <g transform="translate(650, 132)" class="float-hud">
       <rect x="0" y="0" width="195" height="58" rx="7" fill="#050b1f" fill-opacity="0.88" stroke="#38bdf8" stroke-width="1.2"/>
       <text x="12" y="21" fill="#38bdf8" font-size="10.5" class="mono" font-weight="700">[SYSTEM] MONARCH</text>
-      <text x="12" y="42" fill="#e2e8f0" font-size="12" class="mono">LVL 234 · ARISE 577</text>
+      <text x="12" y="42" fill="#e2e8f0" font-size="12" class="mono">LVL 264 · ARISE 742</text>
     </g>
 
     <g transform="translate(355, 132)" class="float-hud">
       <rect x="0" y="0" width="195" height="58" rx="7" fill="#140510" fill-opacity="0.88" stroke="#f43f5e" stroke-width="1.2"/>
       <text x="12" y="21" fill="#fb7185" font-size="10.5" class="mono" font-weight="700">[RINNEGAN] PATHS</text>
-      <text x="12" y="42" fill="#f8fafc" font-size="12" class="mono">ACTIVE 6/6 · REPOS 52</text>
+      <text x="12" y="42" fill="#f8fafc" font-size="12" class="mono">ACTIVE 4/6 · REPOS 28</text>
     </g>
 
-    <g transform="translate(470, 290)">
-      <line x1="-126" y1="0" x2="0" y2="0" stroke="#f43f5e" stroke-width="4.5" stroke-opacity="0.8" filter="url(#glowStrong)">
+    <g transform="translate(482, 290)">
+      <line x1="-138" y1="0" x2="0" y2="0" stroke="#f43f5e" stroke-width="4.5" stroke-opacity="0.8" filter="url(#glowStrong)">
         <animate attributeName="stroke-width" values="3.5;6.5;3.5" dur="1.3s" repeatCount="indefinite"/>
       </line>
-      <line x1="386" y1="0" x2="0" y2="0" stroke="#38bdf8" stroke-width="4.5" stroke-opacity="0.8" filter="url(#glowStrong)">
+      <line x1="374" y1="0" x2="0" y2="0" stroke="#38bdf8" stroke-width="4.5" stroke-opacity="0.8" filter="url(#glowStrong)">
         <animate attributeName="stroke-width" values="6.5;3.5;6.5" dur="1.3s" repeatCount="indefinite"/>
       </line>
 
@@ -448,37 +448,37 @@
       <rect x="0" y="0" width="1152" height="76" rx="12" fill="url(#hudGlass)" stroke="#334155" stroke-width="1.2"/>
 
       <text x="22" y="28" fill="#fb7185" font-size="15" class="title">PAIN · DEVA PATH</text>
-      <text x="22" y="48" fill="#cbd5e1" font-size="11" class="mono">PATHS: 6/6  •  PWR: 2,504</text>
+      <text x="22" y="48" fill="#cbd5e1" font-size="11" class="mono">PATHS: 4/6  •  PWR: 3,619</text>
 
       <text x="576" y="23" text-anchor="middle" fill="#f8fafc" font-size="12" class="title">@ajay99511 · SHADOW MONARCH SURGING</text>
       <rect x="336" y="33" width="480" height="14" rx="7" fill="#0f172a" stroke="#475569" stroke-width="1"/>
-      <rect x="337" y="34" width="134" height="12" rx="6" fill="url(#painBar)"/>
-      <rect x="471" y="34" width="344" height="12" rx="6" fill="url(#jinwooBar)"/>
-      <text x="336" y="63" fill="#fb7185" font-size="11" class="mono">28% GRAVITY</text>
-      <text x="816" y="63" text-anchor="end" fill="#38bdf8" font-size="11" class="mono">72% SHADOWS</text>
+      <rect x="337" y="34" width="143" height="12" rx="6" fill="url(#painBar)"/>
+      <rect x="480" y="34" width="335" height="12" rx="6" fill="url(#jinwooBar)"/>
+      <text x="336" y="63" fill="#fb7185" font-size="11" class="mono">30% GRAVITY</text>
+      <text x="816" y="63" text-anchor="end" fill="#38bdf8" font-size="11" class="mono">70% SHADOWS</text>
 
       <text x="1130" y="28" text-anchor="end" fill="#38bdf8" font-size="15" class="title">SUNG JIN-WOO · MONARCH</text>
-      <text x="1130" y="48" text-anchor="end" fill="#cbd5e1" font-size="11" class="mono">STREAK: 3D  •  PWR: 6,861</text>
+      <text x="1130" y="48" text-anchor="end" fill="#cbd5e1" font-size="11" class="mono">STREAK: 2D  •  PWR: 8,573</text>
     </g>
 
     <g transform="translate(24, 520)">
       <rect x="0" y="0" width="1152" height="80" rx="12" fill="url(#hudGlass)" stroke="#334155" stroke-width="1.2"/>
 
-      <text x="22" y="24" fill="#f8fafc" font-size="12" class="mono">⚡ ARISE // 577 Shadow Soldiers deployed (568 commits, 3d streak) vs 52 Chibaku nodes.</text>
-      <text x="1130" y="24" text-anchor="end" fill="#94a3b8" font-size="10.5" class="mono">SYNCED: 2026-12-06 01:34 UTC</text>
+      <text x="22" y="24" fill="#f8fafc" font-size="12" class="mono">⚡ ARISE // 742 Shadow Soldiers deployed (736 commits, 2d streak) vs 28 Chibaku nodes.</text>
+      <text x="1130" y="24" text-anchor="end" fill="#94a3b8" font-size="10.5" class="mono">SYNCED: 2026-12-06 01:36 UTC</text>
 
       <g transform="translate(22, 38)">
         <rect x="0" y="0" width="175" height="28" rx="6" fill="#1e293b" fill-opacity="0.7" stroke="#fb7185" stroke-opacity="0.5"/>
-        <text x="12" y="18" fill="#cbd5e1" font-size="11" class="mono">REPOS: <tspan fill="#fb7185" font-weight="700">52</tspan></text>
+        <text x="12" y="18" fill="#cbd5e1" font-size="11" class="mono">REPOS: <tspan fill="#fb7185" font-weight="700">28</tspan></text>
 
         <rect x="188" y="0" width="175" height="28" rx="6" fill="#1e293b" fill-opacity="0.7" stroke="#c084fc" stroke-opacity="0.5"/>
-        <text x="200" y="18" fill="#cbd5e1" font-size="11" class="mono">STARS: <tspan fill="#c084fc" font-weight="700">0</tspan></text>
+        <text x="200" y="18" fill="#cbd5e1" font-size="11" class="mono">STARS: <tspan fill="#c084fc" font-weight="700">8</tspan></text>
 
         <rect x="376" y="0" width="195" height="28" rx="6" fill="#1e293b" fill-opacity="0.7" stroke="#38bdf8" stroke-opacity="0.5"/>
-        <text x="388" y="18" fill="#cbd5e1" font-size="11" class="mono">COMMITS: <tspan fill="#38bdf8" font-weight="700">568</tspan></text>
+        <text x="388" y="18" fill="#cbd5e1" font-size="11" class="mono">COMMITS: <tspan fill="#38bdf8" font-weight="700">736</tspan></text>
 
         <rect x="584" y="0" width="215" height="28" rx="6" fill="#1e293b" fill-opacity="0.7" stroke="#818cf8" stroke-opacity="0.5"/>
-        <text x="596" y="18" fill="#cbd5e1" font-size="11" class="mono">CONTRIBS(1Y): <tspan fill="#818cf8" font-weight="700">728</tspan></text>
+        <text x="596" y="18" fill="#cbd5e1" font-size="11" class="mono">CONTRIBS(1Y): <tspan fill="#818cf8" font-weight="700">945</tspan></text>
 
         <rect x="812" y="0" width="160" height="28" rx="6" fill="#1e293b" fill-opacity="0.7" stroke="#34d399" stroke-opacity="0.5"/>
         <text x="824" y="18" fill="#cbd5e1" font-size="11" class="mono">FOLLOWERS: <tspan fill="#34d399" font-weight="700">13</tspan></text>
