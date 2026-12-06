@@ -23,16 +23,16 @@
     <animate attributeName="width" values="40;88;40" dur="3.2s" repeatCount="indefinite"/>
   </rect>
 
-  <text x="20" y="42" fill="#f8fafc" font-size="16.5" class="t">💳 ICM_Fraud_Detection</text>
+  <text x="20" y="42" fill="#f8fafc" font-size="16" class="t">💳 ICM_Fraud_Detection</text>
   <rect x="292" y="24" width="74" height="22" rx="4" fill="#020617" stroke="#f43f5e" stroke-opacity="0.7"/>
-  <text x="329" y="39" text-anchor="middle" fill="#f43f5e" font-size="10.5" class="m" font-weight="700">★ 0</text>
+  <text x="329" y="39" text-anchor="middle" fill="#f43f5e" font-size="10.5" class="m" font-weight="700">A-RANK</text>
 
-  <text x="20" y="63" fill="#c084fc" font-size="11.5" class="m">[SCROLL] FINANCIAL FRAUD PIPELINE</text>
+  <text x="20" y="62" fill="#c084fc" font-size="11" class="m">[SCROLL] FINANCIAL FRAUD PIPELINE</text>
+  <text x="20" y="84" fill="#f43f5e" font-size="10.5" class="m" font-weight="700">PATTERN: Imbalanced Classification · Tuning</text>
 
-  <text x="20" y="92" fill="#cbd5e1" font-size="12.5" class="s">End-to-end fraud detection pipeline</text>
-  <text x="20" y="112" fill="#cbd5e1" font-size="12.5" class="s">for highly skewed financial data with</text>
-  <text x="20" y="132" fill="#cbd5e1" font-size="12.5" class="s">precision/recall trade-off tuning.</text>
+  <text x="20" y="110" fill="#cbd5e1" font-size="12" class="s">End-to-end fraud detection pipeline with</text>
+  <text x="20" y="130" fill="#cbd5e1" font-size="12" class="s">precision/recall trade-off optimization.</text>
 
-  <rect x="20" y="156" width="345" height="28" rx="5" fill="#020617" fill-opacity="0.82" stroke="#f43f5e" stroke-opacity="0.35"/>
-  <text x="30" y="174" fill="#e2e8f0" font-size="11" class="m">Python · scikit-learn · Pandas</text>
+  <rect x="20" y="154" width="345" height="28" rx="5" fill="#020617" fill-opacity="0.82" stroke="#f43f5e" stroke-opacity="0.35"/>
+  <text x="30" y="172" fill="#e2e8f0" font-size="10.5" class="m">Python · scikit-learn · Pandas</text>
 </svg>

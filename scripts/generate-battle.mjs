@@ -608,16 +608,16 @@ function renderSystemIdentitySVG(stats, metrics) {
   <text x="1168" y="49" text-anchor="end" fill="#a855f7" font-size="11" class="m">LVL ${metrics.monarchLevel} · @${escapeXml(stats.username)}</text>
 
   <circle cx="626" cy="85" r="4" fill="#38bdf8"/>
-  <text x="640" y="90" fill="#f8fafc" font-size="13.5" class="b"><tspan fill="#38bdf8" font-weight="700">LLM Internals:</tspan> Attention scoring, KV caching &amp; efficient decoding</text>
+  <text x="640" y="90" fill="#f8fafc" font-size="13.5" class="b"><tspan fill="#38bdf8" font-weight="700">Flagship Mobile:</tspan> FastBeat (Kotlin/Media3), Chronos, DayVault, Remote</text>
 
   <circle cx="626" cy="121" r="4" fill="#a855f7"/>
-  <text x="640" y="126" fill="#f8fafc" font-size="13.5" class="b"><tspan fill="#c084fc" font-weight="700">Hybrid Architectures:</tspan> Transformers + Mamba/SSM for long-context</text>
+  <text x="640" y="126" fill="#f8fafc" font-size="13.5" class="b"><tspan fill="#c084fc" font-weight="700">Full-Stack &amp; Cloud:</tspan> FilmRave (NestJS/Prisma/Cloud Run), Next.js 16</text>
 
   <circle cx="626" cy="157" r="4" fill="#38bdf8"/>
-  <text x="640" y="162" fill="#f8fafc" font-size="13.5" class="b"><tspan fill="#38bdf8" font-weight="700">Agentic Orchestration:</tspan> Tool-use, memory routing &amp; JSON supervisors</text>
+  <text x="640" y="162" fill="#f8fafc" font-size="13.5" class="b"><tspan fill="#38bdf8" font-weight="700">AI &amp; LLM Systems:</tspan> Transformer math, agentic orchestration, MCP</text>
 
   <circle cx="626" cy="193" r="4" fill="#34d399"/>
-  <text x="640" y="198" fill="#f8fafc" font-size="13.5" class="b"><tspan fill="#34d399" font-weight="700">AI-Native Backends:</tspan> FastAPI + vector DBs + latency-budgeted queues</text>
+  <text x="640" y="198" fill="#f8fafc" font-size="13.5" class="b"><tspan fill="#34d399" font-weight="700">Security &amp; Quality:</tspan> AES-256-GCM, TLS TOFU pinning, RLS, ADRs</text>
 
   <line x1="618" y1="224" x2="1166" y2="224" stroke="#38bdf8" stroke-opacity="0.25" stroke-dasharray="4 4"/>
   <text x="618" y="237" fill="#7dd3fc" font-size="10.5" class="m">STATUS: ACTIVE  •  SHADOWS: ${metrics.shadowCount}  •  PATHS: ${metrics.pathsActive}/6</text>
@@ -626,12 +626,13 @@ function renderSystemIdentitySVG(stats, metrics) {
 }
 
 function renderProjectCardSVG(card, stats) {
-  const isPain = card.faction === 'pain';
-  const accent = isPain ? '#f43f5e' : '#38bdf8';
-  const accent2 = isPain ? '#c084fc' : '#8b5cf6';
-  const bg1 = isPain ? '#160612' : '#050b1f';
-  const bg2 = isPain ? '#08040c' : '#040612';
-  const repoInfo = stats.repoMap[card.repoKey?.toLowerCase()] || null;
+  const palette = {
+    pain: { accent: '#f43f5e', accent2: '#c084fc', bg1: '#160612', bg2: '#08040c' },
+    jinwoo: { accent: '#38bdf8', accent2: '#8b5cf6', bg1: '#050b1f', bg2: '#040612' },
+    web: { accent: '#34d399', accent2: '#38bdf8', bg1: '#041614', bg2: '#030812' },
+  };
+  const { accent, accent2, bg1, bg2 } = palette[card.faction] || palette.jinwoo;
+  const repoInfo = card.repoKey ? stats.repoMap[card.repoKey.toLowerCase()] || null : null;
   const starBadge = repoInfo ? `★ ${repoInfo.stars}` : card.rank;
 
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 385 205" width="385" height="205" role="img" aria-label="${escapeXml(card.title)}">
@@ -659,18 +660,18 @@ function renderProjectCardSVG(card, stats) {
     <animate attributeName="width" values="40;88;40" dur="3.2s" repeatCount="indefinite"/>
   </rect>
 
-  <text x="20" y="42" fill="#f8fafc" font-size="16.5" class="t">${escapeXml(card.title)}</text>
+  <text x="20" y="42" fill="#f8fafc" font-size="16" class="t">${escapeXml(card.title)}</text>
   <rect x="292" y="24" width="74" height="22" rx="4" fill="#020617" stroke="${accent}" stroke-opacity="0.7"/>
   <text x="329" y="39" text-anchor="middle" fill="${accent}" font-size="10.5" class="m" font-weight="700">${escapeXml(starBadge)}</text>
 
-  <text x="20" y="63" fill="${accent2}" font-size="11.5" class="m">${escapeXml(card.subtitle)}</text>
+  <text x="20" y="62" fill="${accent2}" font-size="11" class="m">${escapeXml(card.subtitle)}</text>
+  <text x="20" y="84" fill="${accent}" font-size="10.5" class="m" font-weight="700">${escapeXml(card.pattern)}</text>
 
-  <text x="20" y="92" fill="#cbd5e1" font-size="12.5" class="s">${escapeXml(card.line1)}</text>
-  <text x="20" y="112" fill="#cbd5e1" font-size="12.5" class="s">${escapeXml(card.line2)}</text>
-  <text x="20" y="132" fill="#cbd5e1" font-size="12.5" class="s">${escapeXml(card.line3)}</text>
+  <text x="20" y="110" fill="#cbd5e1" font-size="12" class="s">${escapeXml(card.line1)}</text>
+  <text x="20" y="130" fill="#cbd5e1" font-size="12" class="s">${escapeXml(card.line2)}</text>
 
-  <rect x="20" y="156" width="345" height="28" rx="5" fill="#020617" fill-opacity="0.82" stroke="${accent}" stroke-opacity="0.35"/>
-  <text x="30" y="174" fill="#e2e8f0" font-size="11" class="m">${escapeXml(card.stack)}</text>
+  <rect x="20" y="154" width="345" height="28" rx="5" fill="#020617" fill-opacity="0.82" stroke="${accent}" stroke-opacity="0.35"/>
+  <text x="30" y="172" fill="#e2e8f0" font-size="10.5" class="m">${escapeXml(card.stack)}</text>
 </svg>
 `;
 }
@@ -695,32 +696,33 @@ function renderTechArsenalSVG() {
 
   <!-- Module 1 -->
   <polygon points="24,52 384,52 396,64 396,195 384,207 24,207 14,197 14,62" fill="#130613" stroke="#f43f5e" stroke-width="1.4"/>
-  <text x="30" y="78" fill="#fb7185" font-size="12.5" class="m" font-weight="700">01 // AI, LLMs &amp; AGENTS</text>
+  <text x="30" y="78" fill="#fb7185" font-size="12.5" class="m" font-weight="700">01 // AI, LLMs &amp; DATA</text>
   <text x="30" y="106" fill="#e2e8f0" font-size="12.5" class="b">• Neural nets, backprop, attention math</text>
-  <text x="30" y="130" fill="#e2e8f0" font-size="12.5" class="b">• LangChain, tool agents, JSON supervisors</text>
-  <text x="30" y="154" fill="#e2e8f0" font-size="12.5" class="b">• Python, FastAPI, Qdrant, Redis, Ollama</text>
+  <text x="30" y="130" fill="#e2e8f0" font-size="12.5" class="b">• Agentic workflows, MCP, scikit-learn</text>
+  <text x="30" y="154" fill="#e2e8f0" font-size="12.5" class="b">• Python, NumPy, Pandas, FastAPI, Ollama</text>
   <text x="30" y="186" fill="#fda4af" font-size="11" class="m">AFFINITY: RINNEGAN // RESEARCH</text>
 
   <!-- Module 2 -->
   <polygon points="418,52 778,52 790,64 790,195 778,207 418,207 408,197 408,62" fill="#070a1c" stroke="#c084fc" stroke-width="1.4"/>
-  <text x="424" y="78" fill="#c084fc" font-size="12.5" class="m" font-weight="700">02 // PRODUCT &amp; MOBILE</text>
-  <text x="424" y="106" fill="#e2e8f0" font-size="12.5" class="b">• Flutter 3, Dart, Drift ORM, ObjectBox</text>
-  <text x="424" y="130" fill="#e2e8f0" font-size="12.5" class="b">• Kotlin, Jetpack Compose, Media3, Hilt</text>
-  <text x="424" y="154" fill="#e2e8f0" font-size="12.5" class="b">• Clean Architecture, MVVM, StateFlow</text>
+  <text x="424" y="78" fill="#c084fc" font-size="12.5" class="m" font-weight="700">02 // MOBILE &amp; DESKTOP</text>
+  <text x="424" y="106" fill="#e2e8f0" font-size="12.5" class="b">• Kotlin 2.2, Jetpack Compose, Media3, Hilt</text>
+  <text x="424" y="130" fill="#e2e8f0" font-size="12.5" class="b">• Flutter 3, Riverpod 3, Provider, Drift, ObjectBox</text>
+  <text x="424" y="154" fill="#e2e8f0" font-size="12.5" class="b">• MVVM, Clean Arch, AES-GCM, mDNS/SSDP</text>
   <text x="424" y="186" fill="#d8b4fe" font-size="11" class="m">AFFINITY: SHADOW // EXECUTION</text>
 
   <!-- Module 3 -->
   <polygon points="812,52 1172,52 1184,64 1184,195 1172,207 812,207 802,197 802,62" fill="#050b1f" stroke="#38bdf8" stroke-width="1.4"/>
-  <text x="818" y="78" fill="#38bdf8" font-size="12.5" class="m" font-weight="700">03 // SYSTEMS &amp; DATA</text>
-  <text x="818" y="106" fill="#e2e8f0" font-size="12.5" class="b">• scikit-learn, NumPy, Pandas, SQLite</text>
-  <text x="818" y="130" fill="#e2e8f0" font-size="12.5" class="b">• REST/gRPC, async background workers</text>
-  <text x="818" y="154" fill="#e2e8f0" font-size="12.5" class="b">• Observability, latency budgets, crypto</text>
+  <text x="818" y="78" fill="#38bdf8" font-size="12.5" class="m" font-weight="700">03 // FULL-STACK &amp; CLOUD</text>
+  <text x="818" y="106" fill="#e2e8f0" font-size="12.5" class="b">• Next.js 16, React 19, Tailwind v4, Vitest</text>
+  <text x="818" y="130" fill="#e2e8f0" font-size="12.5" class="b">• NestJS, Express 5, Prisma, Socket.IO, ffmpeg</text>
+  <text x="818" y="154" fill="#e2e8f0" font-size="12.5" class="b">• Postgres, SQLite, Supabase RLS, Cloud Run</text>
   <text x="818" y="186" fill="#7dd3fc" font-size="11" class="m">AFFINITY: MONARCH // INFRA</text>
 </svg>
 `;
 }
 
 const PROJECT_CARDS = [
+  // 02 // AI, ML & KNOWLEDGE SYSTEMS
   {
     file: 'dl-algorithms.svg',
     repoKey: 'DL_Algorithms',
@@ -728,9 +730,9 @@ const PROJECT_CARDS = [
     rank: 'S-RANK',
     title: '🧮 DL_Algorithms',
     subtitle: '[SCROLL] DEEP LEARNING FROM SCRATCH',
-    line1: 'From-scratch implementations of core',
-    line2: 'neural architectures, manual backprop,',
-    line3: 'and optimization without frameworks.',
+    pattern: 'PATTERN: Manual Backprop · Vectorized Math',
+    line1: 'Core neural architectures & optimizers',
+    line2: 'implemented from scratch without frameworks.',
     stack: 'Python · NumPy · Jupyter',
   },
   {
@@ -740,9 +742,9 @@ const PROJECT_CARDS = [
     rank: 'A-RANK',
     title: '💳 ICM_Fraud_Detection',
     subtitle: '[SCROLL] FINANCIAL FRAUD PIPELINE',
-    line1: 'End-to-end fraud detection pipeline',
-    line2: 'for highly skewed financial data with',
-    line3: 'precision/recall trade-off tuning.',
+    pattern: 'PATTERN: Imbalanced Classification · Tuning',
+    line1: 'End-to-end fraud detection pipeline with',
+    line2: 'precision/recall trade-off optimization.',
     stack: 'Python · scikit-learn · Pandas',
   },
   {
@@ -752,34 +754,48 @@ const PROJECT_CARDS = [
     rank: 'A-RANK',
     title: '🩺 Diabetes-Prediction',
     subtitle: '[SCROLL] APPLIED HEALTHCARE ML',
-    line1: 'Predictive modeling for diabetes risk',
-    line2: 'classification with class-imbalance',
-    line3: 'handling and model interpretability.',
+    pattern: 'PATTERN: Feature Pipeline · Explainability',
+    line1: 'Risk classification pipeline with class',
+    line2: 'imbalance handling & model interpretability.',
     stack: 'Python · scikit-learn · EDA',
   },
   {
-    file: 'chronos-planner.svg',
-    repoKey: 'Chronos',
-    faction: 'jinwoo',
+    file: 'aj-knowledge-repo.svg',
+    repoKey: 'AJ_knowledge_repo',
+    faction: 'pain',
     rank: 'S-RANK',
-    title: '⏱️ Chronos Planner',
-    subtitle: '[QUEST] INTELLIGENCE TIME MANAGER',
-    line1: 'Desktop-first cross-platform planner',
-    line2: 'with energy-aware scheduling, Clean',
-    line3: 'Architecture & glassmorphic UI.',
-    stack: 'Flutter 3 · Dart · Drift · SQLite',
+    title: '🧠 AJ_knowledge_repo',
+    subtitle: '[SYSTEM] POLYGLOT LAB & DOCS OS',
+    pattern: 'PATTERN: ADRs · Standardized Portfolio Spec',
+    line1: 'Centralized AI/LLM research hub & engineering',
+    line2: 'knowledge base across all product repos.',
+    stack: 'Markdown · Python · Architecture ADRs',
   },
+
+  // 03 // FLAGSHIP MOBILE & DESKTOP PRODUCTS
   {
     file: 'fastbeat.svg',
     repoKey: 'FastBeat',
     faction: 'jinwoo',
     rank: 'S-RANK',
     title: '🎵 FastBeat',
-    subtitle: '[QUEST] OFFLINE ANDROID PLAYER',
-    line1: 'Native Android player built for low',
-    line2: 'latency with PiP, gesture controls,',
-    line3: 'Media3 engine & reactive MVVM.',
-    stack: 'Kotlin · Compose · Media3 · Hilt',
+    subtitle: '[QUEST] OFFLINE ANDROID MEDIA PLAYER',
+    pattern: 'ARCH: MVVM · Clean Arch · Hilt DI · UDF',
+    line1: 'Low-latency offline video/audio player with',
+    line2: 'PiP, analytics, ringtone maker & Media3.',
+    stack: 'Kotlin 2.2 · Compose · Media3 · Room',
+  },
+  {
+    file: 'chronos-planner.svg',
+    repoKey: 'chronos_planner',
+    faction: 'jinwoo',
+    rank: 'S-RANK',
+    title: '⏱️ Chronos Planner',
+    subtitle: '[QUEST] ENERGY-AWARE TIME MANAGER',
+    pattern: 'ARCH: Clean Arch · Drift DAO · 17 ADRs',
+    line1: 'Cross-platform planner with OS alarms,',
+    line2: 'energy time-blocking & receipt OCR returns.',
+    stack: 'Flutter 3 · Dart · Provider · Drift',
   },
   {
     file: 'dayvault.svg',
@@ -787,11 +803,109 @@ const PROJECT_CARDS = [
     faction: 'jinwoo',
     rank: 'S-RANK',
     title: '🔐 DayVault',
-    subtitle: '[QUEST] ZERO-KNOWLEDGE JOURNAL',
-    line1: 'Encrypted offline-first diary with',
-    line2: 'PBKDF2 keys, hardware keystore,',
-    line3: 'biometric auth & resilient autosave.',
-    stack: 'Flutter · Dart · ObjectBox · Crypto',
+    subtitle: '[QUEST] ZERO-KNOWLEDGE JOURNAL OS',
+    pattern: 'ARCH: Feature-Layered · AES-256-GCM',
+    line1: 'Encrypted quantified-self journal with',
+    line2: 'PBKDF2 keys, biometrics & local ObjectBox.',
+    stack: 'Flutter 3 · Riverpod 3 · ObjectBox · Crypto',
+  },
+  {
+    file: 'universal-remote.svg',
+    repoKey: 'remoteControl',
+    faction: 'jinwoo',
+    rank: 'S-RANK',
+    title: '📺 Universal Remote',
+    subtitle: '[QUEST] WI-FI SMART-TV CONTROLLER',
+    pattern: 'ARCH: Protocol Adapter · TOFU TLS Pinning',
+    line1: 'Discovers Roku, Samsung, LG & Vizio TVs via',
+    line2: 'mDNS/SSDP and speaks native ECP/WS protocols.',
+    stack: 'Flutter 3 · Riverpod 3 · mDNS · WebSockets',
+  },
+  {
+    file: 'filmrave.svg',
+    repoKey: 'Film_Rave',
+    faction: 'jinwoo',
+    rank: 'S-RANK',
+    title: '🎬 FilmRave',
+    subtitle: '[QUEST] CONSENT-FIRST MOVIE CIRCLES',
+    pattern: 'ARCH: Multi-Client · Modular Monolith API',
+    line1: 'Private movie circles, ratings & live chat',
+    line2: 'backed by NestJS, Prisma & GCP Cloud Run.',
+    stack: 'Flutter · Next.js · NestJS · Prisma · Socket.IO',
+  },
+  {
+    file: 'md-explorer.svg',
+    repoKey: 'md_doc_viewer',
+    faction: 'jinwoo',
+    rank: 'A-RANK',
+    title: '📄 MD Explorer',
+    subtitle: '[QUEST] MARKDOWN LIBRARY & READER',
+    pattern: 'ARCH: Reactive State · Local File Index',
+    line1: 'Distraction-free cross-platform Markdown',
+    line2: 'document organizer and fast local reader.',
+    stack: 'Flutter 3 · Dart · Riverpod 2',
+  },
+
+  // 04 // FULL-STACK WEB & REAL-TIME SYSTEMS
+  {
+    file: 'portifolio.svg',
+    repoKey: 'portifolio',
+    faction: 'web',
+    rank: 'S-RANK',
+    title: '🌐 Engineering Portfolio',
+    subtitle: '[WEB] PORTFOLIO & TECHNICAL BLOG',
+    pattern: 'ARCH: Next.js App Router · Content SSG',
+    line1: 'Interactive showcase with algorithmic UI',
+    line2: 'replicas, system design blogs & Vitest.',
+    stack: 'Next.js 16 · React 19 · Tailwind v4 · Vitest',
+  },
+  {
+    file: 'rsvp-portals.svg',
+    repoKey: 'rsvp',
+    faction: 'web',
+    rank: 'S-RANK',
+    title: '🎟️ Event RSVP & Check-in',
+    subtitle: '[WEB] EVENT PORTAL & QR CHECK-IN',
+    pattern: 'ARCH: Supabase RLS/RPC · Server Actions',
+    line1: 'Community event portal & door check-in',
+    line2: 'with locked-down DB functions & analytics.',
+    stack: 'React · Next.js 16 · Supabase · SQLite',
+  },
+  {
+    file: 'partystream.svg',
+    repoKey: null,
+    faction: 'web',
+    rank: 'LOCAL',
+    title: '🍿 PartyStream',
+    subtitle: '[WEB] SYNCED PRIVATE WATCH PARTY',
+    pattern: 'ARCH: Host-First Monolith · WS State Sync',
+    line1: 'Self-hosted synchronized movie streaming',
+    line2: 'with live chat, reactions & subtitle support.',
+    stack: 'Express 5 · Socket.IO · SQLite · ffmpeg',
+  },
+  {
+    file: 'repopulse.svg',
+    repoKey: 'RepoPulse',
+    faction: 'web',
+    rank: 'A-RANK',
+    title: '📊 RepoPulse',
+    subtitle: '[WEB] GITHUB REPOSITORY DASHBOARD',
+    pattern: 'ARCH: Next.js SSR · OAuth · Zustand Store',
+    line1: 'Personal GitHub telemetry & repository',
+    line2: 'health dashboard with OAuth integration.',
+    stack: 'Next.js 14 · NextAuth · Zustand',
+  },
+  {
+    file: 'vriend-designs.svg',
+    repoKey: 'VriendDesigns',
+    faction: 'web',
+    rank: 'A-RANK',
+    title: '✨ Vriend Designs',
+    subtitle: '[WEB] CLIENT PRODUCT SHOWCASE',
+    pattern: 'ARCH: App Router · Motion-Driven UI',
+    line1: 'Responsive modern brand and product',
+    line2: 'showcase engineered for Vriend Design.',
+    stack: 'Next.js 16 · React 19 · Framer Motion',
   },
 ];
 

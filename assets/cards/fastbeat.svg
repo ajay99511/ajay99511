@@ -23,16 +23,16 @@
     <animate attributeName="width" values="40;88;40" dur="3.2s" repeatCount="indefinite"/>
   </rect>
 
-  <text x="20" y="42" fill="#f8fafc" font-size="16.5" class="t">🎵 FastBeat</text>
+  <text x="20" y="42" fill="#f8fafc" font-size="16" class="t">🎵 FastBeat</text>
   <rect x="292" y="24" width="74" height="22" rx="4" fill="#020617" stroke="#38bdf8" stroke-opacity="0.7"/>
-  <text x="329" y="39" text-anchor="middle" fill="#38bdf8" font-size="10.5" class="m" font-weight="700">★ 2</text>
+  <text x="329" y="39" text-anchor="middle" fill="#38bdf8" font-size="10.5" class="m" font-weight="700">S-RANK</text>
 
-  <text x="20" y="63" fill="#8b5cf6" font-size="11.5" class="m">[QUEST] OFFLINE ANDROID PLAYER</text>
+  <text x="20" y="62" fill="#8b5cf6" font-size="11" class="m">[QUEST] OFFLINE ANDROID MEDIA PLAYER</text>
+  <text x="20" y="84" fill="#38bdf8" font-size="10.5" class="m" font-weight="700">ARCH: MVVM · Clean Arch · Hilt DI · UDF</text>
 
-  <text x="20" y="92" fill="#cbd5e1" font-size="12.5" class="s">Native Android player built for low</text>
-  <text x="20" y="112" fill="#cbd5e1" font-size="12.5" class="s">latency with PiP, gesture controls,</text>
-  <text x="20" y="132" fill="#cbd5e1" font-size="12.5" class="s">Media3 engine &amp; reactive MVVM.</text>
+  <text x="20" y="110" fill="#cbd5e1" font-size="12" class="s">Low-latency offline video/audio player with</text>
+  <text x="20" y="130" fill="#cbd5e1" font-size="12" class="s">PiP, analytics, ringtone maker &amp; Media3.</text>
 
-  <rect x="20" y="156" width="345" height="28" rx="5" fill="#020617" fill-opacity="0.82" stroke="#38bdf8" stroke-opacity="0.35"/>
-  <text x="30" y="174" fill="#e2e8f0" font-size="11" class="m">Kotlin · Compose · Media3 · Hilt</text>
+  <rect x="20" y="154" width="345" height="28" rx="5" fill="#020617" fill-opacity="0.82" stroke="#38bdf8" stroke-opacity="0.35"/>
+  <text x="30" y="172" fill="#e2e8f0" font-size="10.5" class="m">Kotlin 2.2 · Compose · Media3 · Room</text>
 </svg>
