@@ -45,7 +45,7 @@
   <polygon points="616,20 1176,20 1186,30 1186,235 1176,245 616,245 600,230 600,36" fill="url(#idCardRight)" stroke="#38bdf8" stroke-width="1.5"/>
   <rect x="616" y="34" width="6" height="22" rx="2" fill="#38bdf8" filter="url(#idGlow)"/>
   <text x="632" y="50" fill="#38bdf8" font-size="14" class="m" font-weight="700">[SYSTEM // ACTIVE QUESTS]</text>
-  <text x="1168" y="49" text-anchor="end" fill="#a855f7" font-size="11" class="m">LVL 265 · @ajay99511</text>
+  <text x="1168" y="49" text-anchor="end" fill="#a855f7" font-size="11" class="m">LVL 266 · @ajay99511</text>
 
   <circle cx="626" cy="85" r="4" fill="#38bdf8"/>
   <text x="640" y="90" fill="#f8fafc" font-size="13.5" class="b"><tspan fill="#38bdf8" font-weight="700">Flagship Mobile:</tspan> FastBeat (Kotlin/Media3), Chronos, DayVault, Remote</text>
@@ -60,5 +60,5 @@
   <text x="640" y="198" fill="#f8fafc" font-size="13.5" class="b"><tspan fill="#34d399" font-weight="700">Security &amp; Quality:</tspan> AES-256-GCM, TLS TOFU pinning, RLS, ADRs</text>
 
   <line x1="618" y1="224" x2="1166" y2="224" stroke="#38bdf8" stroke-opacity="0.25" stroke-dasharray="4 4"/>
-  <text x="618" y="237" fill="#7dd3fc" font-size="10.5" class="m">STATUS: ACTIVE  •  SHADOWS: 738  •  PATHS: 4/6</text>
+  <text x="618" y="237" fill="#7dd3fc" font-size="10.5" class="m">STATUS: ACTIVE  •  SHADOWS: 746  •  PATHS: 4/6</text>
 </svg>
