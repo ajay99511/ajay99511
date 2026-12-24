@@ -12,9 +12,13 @@ const OUT_DIR = path.resolve('assets');
 const CARDS_DIR = path.resolve('assets/cards');
 const BACKGROUND_IMG = path.resolve('assets/characters/pain.jpg');
 
+const README_PATH = path.resolve('README.md');
+
 // Markup, styling and notebook output inflate byte counts without reflecting
 // the code that was written, so they're left out of the language breakdown.
-const EXCLUDED_LANGUAGES = new Set(['Jupyter Notebook', 'HTML', 'CSS', 'SCSS', 'Less']);
+// Liquid comes from imported Shopify theme code rather than original work.
+const EXCLUDED_LANGUAGES = new Set(['Jupyter Notebook', 'HTML', 'CSS', 'SCSS', 'Less', 'Liquid']);
+const MAX_UPSTREAM_PRS = 8;
 const TOP_LANGUAGES = 4;
 
 // Card palette (always-dark surface). The language colors are categorical
@@ -36,13 +40,28 @@ const C = {
 
 async function fetchGraphQLStats(username) {
   const query = `
-    query($login: String!) {
+    query($login: String!, $upstreamPrs: String!) {
+      upstream: search(query: $upstreamPrs, type: ISSUE, first: ${MAX_UPSTREAM_PRS}) {
+        issueCount
+        nodes {
+          ... on PullRequest {
+            title
+            url
+            mergedAt
+            repository { nameWithOwner stargazerCount }
+          }
+        }
+      }
       user(login: $login) {
         followers { totalCount }
+        repositoriesContributedTo(first: 1, includeUserRepositories: false,
+          contributionTypes: [COMMIT, PULL_REQUEST, PULL_REQUEST_REVIEW]) { totalCount }
         contributionsCollection {
           totalCommitContributions
           totalPullRequestContributions
+          totalPullRequestReviewContributions
           totalIssueContributions
+          restrictedContributionsCount
           contributionCalendar {
             totalContributions
             weeks { contributionDays { contributionCount date } }
@@ -69,12 +88,20 @@ async function fetchGraphQLStats(username) {
       Authorization: `Bearer ${TOKEN}`,
       'Content-Type': 'application/json',
     },
-    body: JSON.stringify({ query, variables: { login: username } }),
+    body: JSON.stringify({
+      query,
+      variables: {
+        login: username,
+        // Merged PRs to repositories the user doesn't own, newest first.
+        upstreamPrs: `author:${username} is:pr is:merged -user:${username} sort:updated-desc`,
+      },
+    }),
   });
   if (!res.ok) throw new Error(`HTTP ${res.status}`);
   const json = await res.json();
   if (json.errors?.length) throw new Error(json.errors.map((e) => e.message).join('; '));
-  return json?.data?.user || null;
+  const user = json?.data?.user;
+  return user ? { ...user, upstream: json.data.upstream } : null;
 }
 
 // Current streak: consecutive days with contributions ending today, or ending
@@ -156,7 +183,20 @@ async function gatherGitHubStats() {
     contributions: contrib.contributionCalendar.totalContributions,
     commits: contrib.totalCommitContributions,
     prs: contrib.totalPullRequestContributions,
+    reviews: contrib.totalPullRequestReviewContributions,
     issues: contrib.totalIssueContributions,
+    privateContributions: contrib.restrictedContributionsCount,
+    contributedTo: gql.repositoriesContributedTo.totalCount,
+    upstreamMerged: gql.upstream?.issueCount ?? 0,
+    upstreamPrs: (gql.upstream?.nodes ?? [])
+      .filter((n) => n?.url)
+      .map((n) => ({
+        title: n.title,
+        url: n.url,
+        repo: n.repository.nameWithOwner,
+        repoStars: n.repository.stargazerCount,
+        mergedAt: (n.mergedAt ?? '').slice(0, 10),
+      })),
     streaks: computeStreaks(days),
     weekly,
     languages: computeLanguages(repoNodes),
@@ -207,10 +247,10 @@ function renderTiles(stats, top) {
     ['Contributions', compact(stats.contributions)],
     ['Commits', compact(stats.commits)],
     ['Pull requests', compact(stats.prs)],
-    ['Issues', compact(stats.issues)],
+    ['Code reviews', compact(stats.reviews)],
     ['Current streak', plural(stats.streaks.current, 'day')],
     ['Longest streak', plural(stats.streaks.longest, 'day')],
-    ['Public repos', compact(stats.publicRepos)],
+    ['Merged OSS PRs', compact(stats.upstreamMerged)],
     ['Stars earned', compact(stats.totalStars)],
   ];
   return tiles
@@ -307,9 +347,11 @@ function renderStatsCardSVG(stats, bgDataUri) {
   const langSummary = stats.languages.map((l) => `${l.name} ${(l.share * 100).toFixed(0)}%`).join(', ');
   const alt =
     `GitHub stats for ${stats.username} over the last 12 months: ${stats.contributions} contributions, ` +
-    `${stats.commits} commits, ${stats.prs} pull requests, ${stats.issues} issues. ` +
+    `${stats.commits} commits, ${stats.prs} pull requests, ${stats.reviews} code reviews, ${stats.issues} issues. ` +
     `Current streak ${stats.streaks.current} days, longest ${stats.streaks.longest} days. ` +
+    `${stats.upstreamMerged} pull requests merged into other projects; contributed to ${stats.contributedTo} other repositories. ` +
     `${stats.publicRepos} public repos, ${stats.totalStars} stars, ${stats.followers} followers. ` +
+    (stats.privateContributions ? `Plus ${stats.privateContributions} private contributions. ` : '') +
     `Languages: ${langSummary}.`;
 
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-labelledby="t d">
@@ -348,13 +390,14 @@ function renderStatsCardSVG(stats, bgDataUri) {
   <rect x="0.5" y="0.5" width="${W - 1}" height="${H - 1}" rx="16" fill="none" stroke="${C.border}"/>
 
   <text x="${PAD}" y="58" class="title">GitHub activity</text>
-  <text x="${PAD}" y="86" class="sub">@${escapeXml(stats.username)} · ${plural(stats.followers, 'follower')} · public activity, last 12 months</text>
+  <text x="${PAD}" y="86" class="sub">@${escapeXml(stats.username)} · ${plural(stats.publicRepos, 'public repo')} · ${plural(stats.followers, 'follower')} · contributed to ${plural(stats.contributedTo, 'other repo')}</text>
 
   ${renderTiles(stats, 110)}
   ${renderWeeklyChart(stats.weekly, 336)}
   ${renderLanguages(stats.languages, 498)}
 
   <text x="${W - 28}" y="${H - 24}" text-anchor="end" class="tag">PAIN · DEVA PATH</text>
+  <text x="${PAD + CONTENT_W}" y="56" text-anchor="end" class="tick">Last 12 months${stats.privateContributions ? ` · +${compact(stats.privateContributions)} private` : ''}</text>
 </svg>
 `;
 }
@@ -565,6 +608,52 @@ const PROJECT_CARDS = [
   },
 ];
 
+// --- README: open-source contributions ------------------------------------
+
+const OSS_START = '<!-- OSS:START -->';
+const OSS_END = '<!-- OSS:END -->';
+
+function escapeMd(str) {
+  return String(str).replace(/[|[\]<>`*_\\]/g, (c) => `\\${c}`);
+}
+
+// Rewrites only the text between the OSS markers. With no merged upstream PRs
+// the block is left empty, so the section (heading included) disappears.
+function updateReadmeContributions(stats) {
+  if (!fs.existsSync(README_PATH)) return;
+  const readme = fs.readFileSync(README_PATH, 'utf8');
+  const a = readme.indexOf(OSS_START);
+  const b = readme.indexOf(OSS_END);
+  if (a === -1 || b === -1 || b < a) {
+    console.warn('README has no OSS markers; skipping contributions section.');
+    return;
+  }
+  let body = '';
+  if (stats.upstreamPrs.length) {
+    const rows = stats.upstreamPrs
+      .map(
+        (pr) =>
+          `| [${escapeMd(pr.repo)}](https://github.com/${pr.repo}) | [${escapeMd(pr.title)}](${pr.url}) | ${pr.mergedAt} |`
+      )
+      .join('\n');
+    const more =
+      stats.upstreamMerged > stats.upstreamPrs.length
+        ? `\n\n[All ${stats.upstreamMerged} merged pull requests →](https://github.com/search?q=${encodeURIComponent(
+            `author:${stats.username} is:pr is:merged -user:${stats.username}`
+          )}&type=pullrequests)`
+        : '';
+    body =
+      '\n### `08. OPEN SOURCE CONTRIBUTIONS`\n\n' +
+      '> Pull requests merged into projects I don\'t own. Updated automatically.\n\n' +
+      '| Project | Pull request | Merged |\n|---|---|---|\n' +
+      rows +
+      more +
+      '\n';
+  }
+  const next = readme.slice(0, a + OSS_START.length) + body + readme.slice(b);
+  if (next !== readme) fs.writeFileSync(README_PATH, next, 'utf8');
+}
+
 function loadDataUri(filePath) {
   return `data:image/jpeg;base64,${fs.readFileSync(filePath).toString('base64')}`;
 }
@@ -586,10 +675,11 @@ async function main() {
   for (const card of PROJECT_CARDS) {
     fs.writeFileSync(path.join(CARDS_DIR, card.file), renderProjectCardSVG(card, stats), 'utf8');
   }
+  updateReadmeContributions(stats);
 
   console.log(
     `Stats for @${stats.username}: ${stats.contributions} contributions, ${stats.commits} commits, ` +
-      `${stats.prs} PRs, ${stats.issues} issues, streak ${stats.streaks.current}/${stats.streaks.longest}d, ` +
+      `${stats.prs} PRs (${stats.upstreamMerged} merged upstream), ${stats.reviews} reviews, streak ${stats.streaks.current}/${stats.streaks.longest}d, ` +
       `${stats.publicRepos} repos, ${stats.totalStars} stars, ${stats.followers} followers`
   );
 }

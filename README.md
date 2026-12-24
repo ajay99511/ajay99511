@@ -19,6 +19,8 @@
 
 ### `01. ABOUT`
 
+💼 **Currently:** Software Engineer at **Expert Technology Services AZ** · open to AI systems and full-stack roles
+
 CS graduate and software engineer focused on **LLM systems**, **autonomous agents** and **resilient full-stack architecture**. I care less about calling an API and more about how models work under the hood, how they're orchestrated, and how they behave in production.
 
 - 🤖 **AI & agents:** [PAW](https://github.com/ajay99511/PAW), a local-first multi-agent assistant, and [Agentic Cinema](https://github.com/ajay99511/agent-cinema), a Gemini agent over ClickHouse via MCP
@@ -85,7 +87,7 @@ CS graduate and software engineer focused on **LLM systems**, **autonomous agent
     </td>
     <td width="33%" align="center">
       <a href="https://github.com/ajay99511/Film_Rave">
-        <img src="./assets/cards/filmrave.svg" alt="FilmRave: movie circles (Flutter, Next.js, NestJS, Cloud Run)" width="100%" />
+        <img src="./assets/cards/filmrave.svg" alt="FilmRave: privacy-first movie circles (NestJS API, Next.js web, offline-first Flutter app, Cloud Run)" width="100%" />
       </a>
     </td>
     <td width="33%" align="center">
@@ -128,7 +130,7 @@ CS graduate and software engineer focused on **LLM systems**, **autonomous agent
 | [**Chronos Planner**](https://github.com/ajay99511/chronos_planner) | Mobile & Desktop | Flutter 3 · Dart · Provider · Drift (SQLite) | Clean Architecture (`core/data/domain/providers/ui`) | Repository + DAO (Drift), 21 ADRs, Compile-time Demo Mode |
 | [**DayVault**](https://github.com/ajay99511/DayVault) | Mobile & Desktop | Flutter 3 · Riverpod 3 · Freezed · ObjectBox · PointyCastle | Feature-Layered, Local-First Encrypted Store | AES-256-GCM, PBKDF2 (100k) PIN Keys, Lockout Gate, Immutable State |
 | [**Universal Remote**](https://github.com/ajay99511/remoteControl) | IoT / Smart TV | Flutter 3 · Riverpod 3 · NSD/mDNS · SSDP · WebSockets | Protocol-Adapter Layered Architecture | Strategy/Adapter per Vendor (Roku, Samsung, LG, Vizio), TLS TOFU Pinning |
-| [**FilmRave**](https://github.com/ajay99511/Film_Rave) & [Mobile](https://github.com/ajay99511/Film_Rave_Mobile) | Social / Cloud | Flutter · Next.js · NestJS · Prisma · Postgres · Socket.IO | Multi-Client + Modular Monolith API (GCP Cloud Run) | DTO Boundary Validation, Real-Time Rooms, Keyless WIF CI/CD |
+| [**FilmRave**](https://github.com/ajay99511/Film_Rave) & [Mobile](https://github.com/ajay99511/Film_Rave_Mobile) | Social / Cloud | NestJS · Prisma · Postgres · Socket.IO · Next.js · Flutter | Modular Monolith API + Web on GCP Cloud Run; Offline-First Flutter Client | Shared Typed Contract, Server-Enforced Visibility Rule, Phone-OTP + JWT, Keyless WIF CI/CD |
 | [**MD Explorer**](https://github.com/ajay99511/md_doc_viewer) | Productivity | Flutter 3 · Dart · Riverpod 2 | Reactive Feature-Layered | Local File Indexing, Reactive Reader State |
 | [**Engineering Portfolio**](https://github.com/ajay99511/portifolio) | Web / Showcase | Next.js 16 · React 19 · Tailwind v4 · Vitest | App Router + Content-Driven SSG | MDX/Markdown Pipeline, Isolated UI Replicas, Unit-Tested Components |
 | [**RepoPulse**](https://github.com/ajay99511/RepoPulse) | Developer Tool | Next.js 14 · NextAuth · Zustand | SSR + Client Store | OAuth Session Integration, Centralized Zustand Store |
@@ -155,15 +157,16 @@ flowchart LR
 </details>
 
 <details>
-<summary><b>🎬 FilmRave: multi-client + NestJS modular monolith on Cloud Run</b></summary>
+<summary><b>🎬 FilmRave: NestJS modular monolith + Next.js web on Cloud Run</b></summary>
 
 ```mermaid
 flowchart LR
-    Mobile["Flutter App (Riverpod 3)"] -->|REST + JWT| API["NestJS Modular Monolith (Cloud Run)"]
-    Web["Next.js Web Client"] -->|REST + JWT| API
-    Mobile <-->|Socket.IO Rooms| API
-    Web <-->|Socket.IO Rooms| API
+    Web["Next.js web client (Cloud Run)"] -->|"REST + JWT (phone OTP)"| API["NestJS modular monolith (Cloud Run)"]
+    Web <-->|"Socket.IO chat"| API
     API -->|Prisma ORM| DB[("Cloud SQL Postgres")]
+    Shared["@filmrave/shared: DTOs + visibility rule"] -.-> API
+    Shared -.-> Web
+    Mobile["Flutter app (offline-first, fixture data)"] -.->|"same visibility rule; API integration next"| Shared
 ```
 
 </details>
@@ -204,3 +207,6 @@ flowchart LR
 | **Mobile & desktop** | Kotlin 2.2, Jetpack Compose, Media3, Hilt, Room · Flutter 3, Riverpod 3, Provider, Drift, ObjectBox · Tauri · MVVM, Clean Architecture |
 | **Full-stack & cloud** | Next.js 16, React 19, Tailwind v4, Vitest · NestJS, Express 5, Prisma, Socket.IO, ffmpeg · Postgres, SQLite, ClickHouse, Supabase RLS · GCP Cloud Run |
 | **Systems** | Rust · C# / .NET · SQLite · GitHub Actions CI/CD |
+
+<!-- OSS:START -->
+<!-- OSS:END -->
