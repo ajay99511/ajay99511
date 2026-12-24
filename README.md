@@ -9,6 +9,12 @@
 [![Portfolio](https://img.shields.io/badge/Portfolio-ajayelika.cc-F43F5E?style=for-the-badge&logo=vercel&labelColor=090D1F)](https://ajayelika.cc/)
 [![Email](https://img.shields.io/badge/Email-Contact_Me-A855F7?style=for-the-badge&logo=gmail&labelColor=090D1F)](mailto:ajayelika9010@gmail.com)
 
+<a href="https://github.com/ajay99511/ajay99511/blob/main/scripts/generate-stats.mjs">
+  <img src="./assets/github-stats.svg" alt="GitHub stats for ajay99511: contributions, commits, pull requests, issues, streaks, public repos, stars, weekly contributions over the last 52 weeks, and top languages by code size" width="100%" />
+</a>
+
+<sub>Public activity over the last 12 months, from the GitHub GraphQL API. Refreshed every 6 hours by GitHub Actions; it only commits when a number changes.</sub>
+
 </div>
 
 ### `01. ABOUT`
@@ -198,15 +204,3 @@ flowchart LR
 | **Mobile & desktop** | Kotlin 2.2, Jetpack Compose, Media3, Hilt, Room · Flutter 3, Riverpod 3, Provider, Drift, ObjectBox · Tauri · MVVM, Clean Architecture |
 | **Full-stack & cloud** | Next.js 16, React 19, Tailwind v4, Vitest · NestJS, Express 5, Prisma, Socket.IO, ffmpeg · Postgres, SQLite, ClickHouse, Supabase RLS · GCP Cloud Run |
 | **Systems** | Rust · C# / .NET · SQLite · GitHub Actions CI/CD |
-
-<div align="center">
-
-### `08. GITHUB STATS`
-
-<a href="https://github.com/ajay99511/ajay99511/blob/main/scripts/generate-stats.mjs">
-  <img src="./assets/github-stats.svg" alt="GitHub stats for ajay99511: contributions, commits, pull requests, issues, streaks, public repos, stars, weekly contributions over the last 52 weeks, and top languages by code size" width="100%" />
-</a>
-
-<sub>Public activity over the last 12 months, from the GitHub GraphQL API. Refreshed every 6 hours by GitHub Actions; it only commits when a number changes.</sub>
-
-</div>
