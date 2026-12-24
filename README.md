@@ -209,4 +209,13 @@ flowchart LR
 | **Systems** | Rust · C# / .NET · SQLite · GitHub Actions CI/CD |
 
 <!-- OSS:START -->
+### `08. OPEN SOURCE CONTRIBUTIONS`
+
+> Pull requests merged into projects I don't own. Updated automatically.
+
+| Project | Pull request | Merged |
+|---|---|---|
+| [zero-to-mastery/start-here-guidelines](https://github.com/zero-to-mastery/start-here-guidelines) | [Added ajay99511 as contributor](https://github.com/zero-to-mastery/start-here-guidelines/pull/23973) | 2026-05-07 |
+| [openclaw/openclaw](https://github.com/openclaw/openclaw) | [fix(gateway): add Windows-compatible port detection using netstat fallback](https://github.com/openclaw/openclaw/pull/29239) | 2026-03-02 |
+| [firstcontributions/first-contributions](https://github.com/firstcontributions/first-contributions) | [Add Ajay Elika to Contributors list](https://github.com/firstcontributions/first-contributions/pull/112100) | 2026-02-19 |
 <!-- OSS:END -->

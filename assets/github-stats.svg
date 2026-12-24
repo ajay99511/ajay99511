@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 580" width="1200" height="580" role="img" aria-labelledby="t d">
   <title id="t">GitHub stats for @ajay99511</title>
-  <desc id="d">GitHub stats for ajay99511 over the last 12 months: 979 contributions, 760 commits, 60 pull requests, 0 issues. Current streak 1 days, longest 14 days. 28 public repos, 11 stars, 12 followers. Languages: Dart 28%, TypeScript 16%, Liquid 16%, Kotlin 16%, Other 25%.</desc>
+  <desc id="d">GitHub stats for ajay99511 over the last 12 months: 981 contributions, 762 commits, 60 pull requests, 3 code reviews, 0 issues. Current streak 1 days, longest 14 days. 3 pull requests merged into other projects; contributed to 7 other repositories. 28 public repos, 11 stars, 12 followers. Plus 111 private contributions. Languages: Dart 33%, TypeScript 19%, Kotlin 18%, Python 18%, Other 12%.</desc>
   <defs>
     <clipPath id="frame"><rect x="1" y="1" width="1198" height="578" rx="16"/></clipPath>
     <linearGradient id="fadeX" x1="0" y1="0" x2="1" y2="0">
@@ -34,17 +34,17 @@
   <rect x="0.5" y="0.5" width="1199" height="579" rx="16" fill="none" stroke="#2a2233"/>
 
   <text x="40" y="58" class="title">GitHub activity</text>
-  <text x="40" y="86" class="sub">@ajay99511 · 12 followers · public activity, last 12 months</text>
+  <text x="40" y="86" class="sub">@ajay99511 · 28 public repos · 12 followers · contributed to 7 other repos</text>
 
   <g transform="translate(40, 110)">
     <rect width="167.5" height="92" rx="10" fill="#17121f" fill-opacity="0.92" stroke="#2c2538"/>
     <text x="18" y="32" class="label">Contributions</text>
-    <text x="18" y="72" class="value">979</text>
+    <text x="18" y="72" class="value">981</text>
   </g>
   <g transform="translate(221.5, 110)">
     <rect width="167.5" height="92" rx="10" fill="#17121f" fill-opacity="0.92" stroke="#2c2538"/>
     <text x="18" y="32" class="label">Commits</text>
-    <text x="18" y="72" class="value">760</text>
+    <text x="18" y="72" class="value">762</text>
   </g>
   <g transform="translate(403, 110)">
     <rect width="167.5" height="92" rx="10" fill="#17121f" fill-opacity="0.92" stroke="#2c2538"/>
@@ -53,8 +53,8 @@
   </g>
   <g transform="translate(584.5, 110)">
     <rect width="167.5" height="92" rx="10" fill="#17121f" fill-opacity="0.92" stroke="#2c2538"/>
-    <text x="18" y="32" class="label">Issues</text>
-    <text x="18" y="72" class="value">0</text>
+    <text x="18" y="32" class="label">Code reviews</text>
+    <text x="18" y="72" class="value">3</text>
   </g>
   <g transform="translate(40, 216)">
     <rect width="167.5" height="92" rx="10" fill="#17121f" fill-opacity="0.92" stroke="#2c2538"/>
@@ -68,8 +68,8 @@
   </g>
   <g transform="translate(403, 216)">
     <rect width="167.5" height="92" rx="10" fill="#17121f" fill-opacity="0.92" stroke="#2c2538"/>
-    <text x="18" y="32" class="label">Public repos</text>
-    <text x="18" y="72" class="value">28</text>
+    <text x="18" y="32" class="label">Merged OSS PRs</text>
+    <text x="18" y="72" class="value">3</text>
   </g>
   <g transform="translate(584.5, 216)">
     <rect width="167.5" height="92" rx="10" fill="#17121f" fill-opacity="0.92" stroke="#2c2538"/>
@@ -78,21 +78,22 @@
   </g>
   <text x="40" y="342" class="section">Weekly contributions · last 52 weeks</text>
   <text x="511.4" y="358" text-anchor="middle" class="tick">Peak 82</text>
-  <path d="M81.1,450 v-10.3 q0,-4 4,-4 h3.7 q4,0 4,4 v10.3 z" fill="#f43f5e"/><path d="M94.8,450 v-6.2 q0,-4 4,-4 h3.7 q4,0 4,4 v6.2 z" fill="#f43f5e"/><path d="M108.5,450 v-21.6 q0,-4 4,-4 h3.7 q4,0 4,4 v21.6 z" fill="#f43f5e"/><path d="M122.2,450 v-69.8 q0,-4 4,-4 h3.7 q4,0 4,4 v69.8 z" fill="#f43f5e"/><path d="M135.8,450 v-10.3 q0,-4 4,-4 h3.7 q4,0 4,4 v10.3 z" fill="#f43f5e"/><path d="M149.5,450 v-25.7 q0,-4 4,-4 h3.7 q4,0 4,4 v25.7 z" fill="#f43f5e"/><path d="M163.2,450 v-30.8 q0,-4 4,-4 h3.7 q4,0 4,4 v30.8 z" fill="#f43f5e"/><path d="M176.9,450 v-13.4 q0,-4 4,-4 h3.7 q4,0 4,4 v13.4 z" fill="#f43f5e"/><path d="M190.6,450 v-3.2 q0,-4 4,-4 h3.7 q4,0 4,4 v3.2 z" fill="#f43f5e"/><path d="M204.3,450 v-15.5 q0,-4 4,-4 h3.7 q4,0 4,4 v15.5 z" fill="#f43f5e"/><path d="M218.0,450 v-23.7 q0,-4 4,-4 h3.7 q4,0 4,4 v23.7 z" fill="#f43f5e"/><path d="M231.7,450 v-17.5 q0,-4 4,-4 h3.7 q4,0 4,4 v17.5 z" fill="#f43f5e"/><path d="M245.4,450 v-10.3 q0,-4 4,-4 h3.7 q4,0 4,4 v10.3 z" fill="#f43f5e"/><path d="M259.1,450 v-24.7 q0,-4 4,-4 h3.7 q4,0 4,4 v24.7 z" fill="#f43f5e"/><path d="M272.8,450 v-22.6 q0,-4 4,-4 h3.7 q4,0 4,4 v22.6 z" fill="#f43f5e"/><path d="M286.5,450 v-13.4 q0,-4 4,-4 h3.7 q4,0 4,4 v13.4 z" fill="#f43f5e"/><path d="M300.2,450 v0 q0,-2.048780487804878 2.048780487804878,-2.048780487804878 h7.6 q2.048780487804878,0 2.048780487804878,2.048780487804878 v0.0 z" fill="#f43f5e"/><path d="M313.8,450 v-13.4 q0,-4 4,-4 h3.7 q4,0 4,4 v13.4 z" fill="#f43f5e"/><path d="M327.5,450 v-25.7 q0,-4 4,-4 h3.7 q4,0 4,4 v25.7 z" fill="#f43f5e"/><path d="M341.2,450 v-13.4 q0,-4 4,-4 h3.7 q4,0 4,4 v13.4 z" fill="#f43f5e"/><path d="M354.9,450 v-9.3 q0,-4 4,-4 h3.7 q4,0 4,4 v9.3 z" fill="#f43f5e"/><path d="M368.6,450 v-10.3 q0,-4 4,-4 h3.7 q4,0 4,4 v10.3 z" fill="#f43f5e"/><path d="M382.3,450 v-20.6 q0,-4 4,-4 h3.7 q4,0 4,4 v20.6 z" fill="#f43f5e"/><path d="M396.0,450 v-21.6 q0,-4 4,-4 h3.7 q4,0 4,4 v21.6 z" fill="#f43f5e"/><path d="M409.7,450 v-4.2 q0,-4 4,-4 h3.7 q4,0 4,4 v4.2 z" fill="#f43f5e"/><path d="M423.4,450 v-7.3 q0,-4 4,-4 h3.7 q4,0 4,4 v7.3 z" fill="#f43f5e"/><path d="M437.1,450 v-4.2 q0,-4 4,-4 h3.7 q4,0 4,4 v4.2 z" fill="#f43f5e"/><path d="M450.8,450 v0 q0,-2 2,-2 h7.7 q2,0 2,2 v0.0 z" fill="#f43f5e"/><path d="M464.5,450 v-15.5 q0,-4 4,-4 h3.7 q4,0 4,4 v15.5 z" fill="#f43f5e"/><path d="M478.2,450 v-7.3 q0,-4 4,-4 h3.7 q4,0 4,4 v7.3 z" fill="#f43f5e"/><path d="M491.8,450 v-38 q0,-4 4,-4 h3.7 q4,0 4,4 v38.0 z" fill="#f43f5e"/><path d="M505.5,450 v-80 q0,-4 4,-4 h3.7 q4,0 4,4 v80.0 z" fill="#f43f5e"/><path d="M519.2,450 v-16.5 q0,-4 4,-4 h3.7 q4,0 4,4 v16.5 z" fill="#f43f5e"/><path d="M532.9,450 v-18.5 q0,-4 4,-4 h3.7 q4,0 4,4 v18.5 z" fill="#f43f5e"/><path d="M546.6,450 v-22.6 q0,-4 4,-4 h3.7 q4,0 4,4 v22.6 z" fill="#f43f5e"/><path d="M560.3,450 v-26.7 q0,-4 4,-4 h3.7 q4,0 4,4 v26.7 z" fill="#f43f5e"/><path d="M574.0,450 v-2.1 q0,-4 4,-4 h3.7 q4,0 4,4 v2.1 z" fill="#f43f5e"/><path d="M587.7,450 v-14.4 q0,-4 4,-4 h3.7 q4,0 4,4 v14.4 z" fill="#f43f5e"/><path d="M601.4,450 v-6.2 q0,-4 4,-4 h3.7 q4,0 4,4 v6.2 z" fill="#f43f5e"/><path d="M615.1,450 v-22.6 q0,-4 4,-4 h3.7 q4,0 4,4 v22.6 z" fill="#f43f5e"/><path d="M642.5,450 v0 q0,-3.0731707317073167 3.0731707317073167,-3.0731707317073167 h5.5 q3.0731707317073167,0 3.0731707317073167,3.0731707317073167 v0.0 z" fill="#f43f5e"/><path d="M656.2,450 v0 q0,-3.0731707317073167 3.0731707317073167,-3.0731707317073167 h5.5 q3.0731707317073167,0 3.0731707317073167,3.0731707317073167 v0.0 z" fill="#f43f5e"/><path d="M669.8,450 v-1.1 q0,-4 4,-4 h3.7 q4,0 4,4 v1.1 z" fill="#f43f5e"/><path d="M683.5,450 v-1.1 q0,-4 4,-4 h3.7 q4,0 4,4 v1.1 z" fill="#f43f5e"/><path d="M697.2,450 v-76.9 q0,-4 4,-4 h3.7 q4,0 4,4 v76.9 z" fill="#f43f5e"/><path d="M710.9,450 v-3.2 q0,-4 4,-4 h3.7 q4,0 4,4 v3.2 z" fill="#f43f5e"/><path d="M724.6,450 v-13.4 q0,-4 4,-4 h3.7 q4,0 4,4 v13.4 z" fill="#f43f5e"/><path d="M738.3,450 v-2.1 q0,-4 4,-4 h3.7 q4,0 4,4 v2.1 z" fill="#f43f5e"/>
+  <path d="M81.1,450 v-10.3 q0,-4 4,-4 h3.7 q4,0 4,4 v10.3 z" fill="#f43f5e"/><path d="M94.8,450 v-6.2 q0,-4 4,-4 h3.7 q4,0 4,4 v6.2 z" fill="#f43f5e"/><path d="M108.5,450 v-21.6 q0,-4 4,-4 h3.7 q4,0 4,4 v21.6 z" fill="#f43f5e"/><path d="M122.2,450 v-69.8 q0,-4 4,-4 h3.7 q4,0 4,4 v69.8 z" fill="#f43f5e"/><path d="M135.8,450 v-10.3 q0,-4 4,-4 h3.7 q4,0 4,4 v10.3 z" fill="#f43f5e"/><path d="M149.5,450 v-25.7 q0,-4 4,-4 h3.7 q4,0 4,4 v25.7 z" fill="#f43f5e"/><path d="M163.2,450 v-30.8 q0,-4 4,-4 h3.7 q4,0 4,4 v30.8 z" fill="#f43f5e"/><path d="M176.9,450 v-13.4 q0,-4 4,-4 h3.7 q4,0 4,4 v13.4 z" fill="#f43f5e"/><path d="M190.6,450 v-3.2 q0,-4 4,-4 h3.7 q4,0 4,4 v3.2 z" fill="#f43f5e"/><path d="M204.3,450 v-15.5 q0,-4 4,-4 h3.7 q4,0 4,4 v15.5 z" fill="#f43f5e"/><path d="M218.0,450 v-23.7 q0,-4 4,-4 h3.7 q4,0 4,4 v23.7 z" fill="#f43f5e"/><path d="M231.7,450 v-17.5 q0,-4 4,-4 h3.7 q4,0 4,4 v17.5 z" fill="#f43f5e"/><path d="M245.4,450 v-10.3 q0,-4 4,-4 h3.7 q4,0 4,4 v10.3 z" fill="#f43f5e"/><path d="M259.1,450 v-24.7 q0,-4 4,-4 h3.7 q4,0 4,4 v24.7 z" fill="#f43f5e"/><path d="M272.8,450 v-22.6 q0,-4 4,-4 h3.7 q4,0 4,4 v22.6 z" fill="#f43f5e"/><path d="M286.5,450 v-13.4 q0,-4 4,-4 h3.7 q4,0 4,4 v13.4 z" fill="#f43f5e"/><path d="M300.2,450 v0 q0,-2.048780487804878 2.048780487804878,-2.048780487804878 h7.6 q2.048780487804878,0 2.048780487804878,2.048780487804878 v0.0 z" fill="#f43f5e"/><path d="M313.8,450 v-13.4 q0,-4 4,-4 h3.7 q4,0 4,4 v13.4 z" fill="#f43f5e"/><path d="M327.5,450 v-25.7 q0,-4 4,-4 h3.7 q4,0 4,4 v25.7 z" fill="#f43f5e"/><path d="M341.2,450 v-13.4 q0,-4 4,-4 h3.7 q4,0 4,4 v13.4 z" fill="#f43f5e"/><path d="M354.9,450 v-9.3 q0,-4 4,-4 h3.7 q4,0 4,4 v9.3 z" fill="#f43f5e"/><path d="M368.6,450 v-10.3 q0,-4 4,-4 h3.7 q4,0 4,4 v10.3 z" fill="#f43f5e"/><path d="M382.3,450 v-20.6 q0,-4 4,-4 h3.7 q4,0 4,4 v20.6 z" fill="#f43f5e"/><path d="M396.0,450 v-21.6 q0,-4 4,-4 h3.7 q4,0 4,4 v21.6 z" fill="#f43f5e"/><path d="M409.7,450 v-4.2 q0,-4 4,-4 h3.7 q4,0 4,4 v4.2 z" fill="#f43f5e"/><path d="M423.4,450 v-7.3 q0,-4 4,-4 h3.7 q4,0 4,4 v7.3 z" fill="#f43f5e"/><path d="M437.1,450 v-4.2 q0,-4 4,-4 h3.7 q4,0 4,4 v4.2 z" fill="#f43f5e"/><path d="M450.8,450 v0 q0,-2 2,-2 h7.7 q2,0 2,2 v0.0 z" fill="#f43f5e"/><path d="M464.5,450 v-15.5 q0,-4 4,-4 h3.7 q4,0 4,4 v15.5 z" fill="#f43f5e"/><path d="M478.2,450 v-7.3 q0,-4 4,-4 h3.7 q4,0 4,4 v7.3 z" fill="#f43f5e"/><path d="M491.8,450 v-38 q0,-4 4,-4 h3.7 q4,0 4,4 v38.0 z" fill="#f43f5e"/><path d="M505.5,450 v-80 q0,-4 4,-4 h3.7 q4,0 4,4 v80.0 z" fill="#f43f5e"/><path d="M519.2,450 v-16.5 q0,-4 4,-4 h3.7 q4,0 4,4 v16.5 z" fill="#f43f5e"/><path d="M532.9,450 v-18.5 q0,-4 4,-4 h3.7 q4,0 4,4 v18.5 z" fill="#f43f5e"/><path d="M546.6,450 v-22.6 q0,-4 4,-4 h3.7 q4,0 4,4 v22.6 z" fill="#f43f5e"/><path d="M560.3,450 v-26.7 q0,-4 4,-4 h3.7 q4,0 4,4 v26.7 z" fill="#f43f5e"/><path d="M574.0,450 v-2.1 q0,-4 4,-4 h3.7 q4,0 4,4 v2.1 z" fill="#f43f5e"/><path d="M587.7,450 v-14.4 q0,-4 4,-4 h3.7 q4,0 4,4 v14.4 z" fill="#f43f5e"/><path d="M601.4,450 v-6.2 q0,-4 4,-4 h3.7 q4,0 4,4 v6.2 z" fill="#f43f5e"/><path d="M615.1,450 v-22.6 q0,-4 4,-4 h3.7 q4,0 4,4 v22.6 z" fill="#f43f5e"/><path d="M642.5,450 v0 q0,-3.0731707317073167 3.0731707317073167,-3.0731707317073167 h5.5 q3.0731707317073167,0 3.0731707317073167,3.0731707317073167 v0.0 z" fill="#f43f5e"/><path d="M656.2,450 v0 q0,-3.0731707317073167 3.0731707317073167,-3.0731707317073167 h5.5 q3.0731707317073167,0 3.0731707317073167,3.0731707317073167 v0.0 z" fill="#f43f5e"/><path d="M669.8,450 v-1.1 q0,-4 4,-4 h3.7 q4,0 4,4 v1.1 z" fill="#f43f5e"/><path d="M683.5,450 v-1.1 q0,-4 4,-4 h3.7 q4,0 4,4 v1.1 z" fill="#f43f5e"/><path d="M697.2,450 v-76.9 q0,-4 4,-4 h3.7 q4,0 4,4 v76.9 z" fill="#f43f5e"/><path d="M710.9,450 v-3.2 q0,-4 4,-4 h3.7 q4,0 4,4 v3.2 z" fill="#f43f5e"/><path d="M724.6,450 v-13.4 q0,-4 4,-4 h3.7 q4,0 4,4 v13.4 z" fill="#f43f5e"/><path d="M738.3,450 v-4.2 q0,-4 4,-4 h3.7 q4,0 4,4 v4.2 z" fill="#f43f5e"/>
   <line x1="40" y1="450.5" x2="752" y2="450.5" stroke="#2a2233"/>
   <text x="53.7" y="472" class="tick">Jan</text><text x="231.7" y="472" class="tick">Apr</text><text x="409.7" y="472" class="tick">Jul</text><text x="587.7" y="472" class="tick">Oct</text>
   <text x="40" y="504" class="section">Languages · by code size across public repos</text>
-  <rect x="40.0" y="520" width="193.6" height="8" rx="4" fill="#3987e5"/><rect x="235.6" y="520" width="114.2" height="8" rx="4" fill="#d95926"/><rect x="351.8" y="520" width="110.1" height="8" rx="4" fill="#199e70"/><rect x="463.9" y="520" width="109.2" height="8" rx="4" fill="#c98500"/><rect x="575.0" y="520" width="177.0" height="8" rx="4" fill="#6b6573"/>
+  <rect x="40.0" y="520" width="229.5" height="8" rx="4" fill="#3987e5"/><rect x="271.5" y="520" width="135.3" height="8" rx="4" fill="#d95926"/><rect x="408.8" y="520" width="129.4" height="8" rx="4" fill="#199e70"/><rect x="540.2" y="520" width="124.3" height="8" rx="4" fill="#c98500"/><rect x="666.6" y="520" width="85.4" height="8" rx="4" fill="#6b6573"/>
   <circle cx="45" cy="557" r="5" fill="#3987e5"/>
-    <text x="56" y="562" class="legend">Dart <tspan fill="#a59fb0">27.5%</tspan></text>
+    <text x="56" y="562" class="legend">Dart <tspan fill="#a59fb0">32.6%</tspan></text>
     <circle cx="187.4" cy="557" r="5" fill="#d95926"/>
-    <text x="198.4" y="562" class="legend">TypeScript <tspan fill="#a59fb0">16.2%</tspan></text>
+    <text x="198.4" y="562" class="legend">TypeScript <tspan fill="#a59fb0">19.2%</tspan></text>
     <circle cx="329.8" cy="557" r="5" fill="#199e70"/>
-    <text x="340.8" y="562" class="legend">Liquid <tspan fill="#a59fb0">15.6%</tspan></text>
+    <text x="340.8" y="562" class="legend">Kotlin <tspan fill="#a59fb0">18.4%</tspan></text>
     <circle cx="472.20000000000005" cy="557" r="5" fill="#c98500"/>
-    <text x="483.20000000000005" y="562" class="legend">Kotlin <tspan fill="#a59fb0">15.5%</tspan></text>
+    <text x="483.20000000000005" y="562" class="legend">Python <tspan fill="#a59fb0">17.7%</tspan></text>
     <circle cx="614.6" cy="557" r="5" fill="#6b6573"/>
-    <text x="625.6" y="562" class="legend">Other <tspan fill="#a59fb0">25.1%</tspan></text>
+    <text x="625.6" y="562" class="legend">Other <tspan fill="#a59fb0">12.1%</tspan></text>
 
   <text x="1172" y="556" text-anchor="end" class="tag">PAIN · DEVA PATH</text>
+  <text x="752" y="56" text-anchor="end" class="tick">Last 12 months · +111 private</text>
 </svg>
