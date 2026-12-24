@@ -27,11 +27,11 @@
   <rect x="292" y="24" width="74" height="22" rx="4" fill="#020617" stroke="#38bdf8" stroke-opacity="0.7"/>
   <text x="329" y="39" text-anchor="middle" fill="#38bdf8" font-size="10.5" class="m" font-weight="700">★ 2</text>
 
-  <text x="20" y="62" fill="#8b5cf6" font-size="11" class="m">[QUEST] ZERO-KNOWLEDGE JOURNAL OS</text>
+  <text x="20" y="62" fill="#8b5cf6" font-size="11" class="m">[QUEST] LOCAL-FIRST ENCRYPTED JOURNAL</text>
   <text x="20" y="84" fill="#38bdf8" font-size="10.5" class="m" font-weight="700">ARCH: Feature-Layered · AES-256-GCM</text>
 
-  <text x="20" y="110" fill="#cbd5e1" font-size="12" class="s">Encrypted quantified-self journal with</text>
-  <text x="20" y="130" fill="#cbd5e1" font-size="12" class="s">PBKDF2 keys, biometrics &amp; local ObjectBox.</text>
+  <text x="20" y="110" fill="#cbd5e1" font-size="12" class="s">Journal sealed with AES-GCM under PBKDF2</text>
+  <text x="20" y="130" fill="#cbd5e1" font-size="12" class="s">PIN keys; biometric PIN recovery; ObjectBox.</text>
 
   <rect x="20" y="154" width="345" height="28" rx="5" fill="#020617" fill-opacity="0.82" stroke="#38bdf8" stroke-opacity="0.35"/>
   <text x="30" y="172" fill="#e2e8f0" font-size="10.5" class="m">Flutter 3 · Riverpod 3 · ObjectBox · Crypto</text>
