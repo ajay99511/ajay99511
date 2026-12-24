@@ -111,7 +111,7 @@ CS graduate and software engineer focused on **LLM systems**, **autonomous agent
 
 ### `05. ARCHITECTURE & DESIGN PATTERNS`
 
-> Original work only; upstream forks are excluded. Projects marked *private* aren't public yet.
+> Original public work only; upstream forks are excluded.
 
 | Project | Domain | Tech Stack | Architecture | Key Design Patterns |
 |---|---|---|---|---|
@@ -129,9 +129,6 @@ CS graduate and software engineer focused on **LLM systems**, **autonomous agent
 | [**DL_Algorithms**](https://github.com/ajay99511/DL_Algorithms) | Deep Learning | Python · NumPy · Jupyter | From-Scratch Numerical Lab | Manual Backprop, Vectorized Forward/Backward Passes |
 | [**ICM_Fraud_Detection**](https://github.com/ajay99511/ICM_Fraud_Detection) | Applied ML | Python · scikit-learn · Pandas | End-to-End Tabular ML Pipeline | Imbalanced Classification, Precision/Recall Tuning |
 | [**Diabetes-Prediction**](https://github.com/ajay99511/Diabetes-Prediction) | Healthcare ML | Python · scikit-learn · EDA | Reproducible Modeling Pipeline | Feature Engineering, Class-Imbalance Handling |
-| **PartyStream** *(private)* | Real-Time Web | Express 5 · Socket.IO · SQLite (`better-sqlite3`) · ffmpeg · React 19 | Host-First Monolith | WebSocket Playback Sync, Codec Probe → Direct Play or H.264 Transcode |
-| **Event RSVP Portals** *(private)* | Web / Events | React · Vite · Supabase / Next.js 16 · SQLite · zod | Serverless BaaS / Server Actions | Row-Level Security (RLS), Locked-down RPCs, Schema Validation |
-| **Vriend Designs** *(private, client work)* | Client Web | Next.js 16 · React 19 · Framer Motion · Tailwind | App Router Component Architecture | Motion-Driven UI, Utility-First Design System |
 
 ### `06. SYSTEM ARCHITECTURE SNAPSHOTS`
 
@@ -193,19 +190,6 @@ flowchart LR
 
 </details>
 
-<details>
-<summary><b>🍿 PartyStream: host-first synchronized watch party</b></summary>
-
-```mermaid
-flowchart LR
-    Host["Host laptop (Express 5)"] -->|"ffprobe: direct play, or H.264 transcode via ffmpeg"| Peers["Friends' browsers (React)"]
-    Host -->|"Subtitles converted to WebVTT"| Peers
-    Host <-->|"Socket.IO playback sync + chat"| Peers
-    Host -->|better-sqlite3| LocalDB[("Local SQLite")]
-```
-
-</details>
-
 ### `07. TOOLBOX`
 
 | Area | Tools |
@@ -217,12 +201,12 @@ flowchart LR
 
 <div align="center">
 
-### `08. LIVE GITHUB STATS`
+### `08. GITHUB STATS`
 
-<a href="https://github.com/ajay99511/ajay99511/blob/main/scripts/generate-battle.mjs">
-  <img src="./assets/pain-vs-jinwoo.svg" alt="Live GitHub stats arena: public repos, stars and PRs versus commits, yearly contributions and streak" width="100%" />
+<a href="https://github.com/ajay99511/ajay99511/blob/main/scripts/generate-stats.mjs">
+  <img src="./assets/github-stats.svg" alt="GitHub stats for ajay99511: contributions, commits, pull requests, issues, streaks, public repos, stars, weekly contributions over the last 52 weeks, and top languages by code size" width="100%" />
 </a>
 
-<sub>Gravity side: repos · stars · PRs. Shadow side: commits · contributions · streak. Regenerated every 6h by GitHub Actions; it only commits when a number changes.</sub>
+<sub>Public activity over the last 12 months, from the GitHub GraphQL API. Refreshed every 6 hours by GitHub Actions; it only commits when a number changes.</sub>
 
 </div>
