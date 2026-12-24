@@ -5,22 +5,12 @@ const USERNAME = process.env.GITHUB_USERNAME || 'ajay99511';
 const TOKEN = process.env.GITHUB_TOKEN || '';
 const OUT_DIR = path.resolve('assets');
 const CARDS_DIR = path.resolve('assets/cards');
-const PAIN_IMG_PATH = path.resolve('assets/characters/pain.jpg');
-const JINWOO_IMG_PATH = path.resolve('assets/characters/jinwoo.jpg');
 
 const headers = {
   'User-Agent': 'ajay99511-profile-war-generator',
   Accept: 'application/vnd.github+json',
   ...(TOKEN ? { Authorization: `Bearer ${TOKEN}` } : {}),
 };
-
-async function fetchJson(url) {
-  const res = await fetch(url, { headers });
-  if (!res.ok) {
-    throw new Error(`GitHub API ${res.status} for ${url}`);
-  }
-  return res.json();
-}
 
 async function fetchGraphQLStats(username) {
   if (!TOKEN) return null;
@@ -41,7 +31,7 @@ async function fetchGraphQLStats(username) {
             }
           }
         }
-        repositories(first: 100, ownerAffiliations: OWNER, isFork: false) {
+        repositories(first: 100, ownerAffiliations: OWNER, isFork: false, privacy: PUBLIC) {
           totalCount
           nodes {
             name
@@ -66,8 +56,9 @@ async function fetchGraphQLStats(username) {
     },
     body: JSON.stringify({ query, variables: { login: username } }),
   });
-  if (!res.ok) return null;
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
   const json = await res.json();
+  if (json.errors?.length) throw new Error(json.errors.map((e) => e.message).join('; '));
   return json?.data?.user || null;
 }
 
@@ -85,98 +76,54 @@ function computeStreak(weeks) {
   return streak;
 }
 
+// Returns null when live data is unavailable. The caller then leaves the
+// previously generated SVGs untouched instead of publishing invented numbers.
 async function gatherGitHubStats() {
-  let user = null;
-  let repos = [];
-  let events = [];
-  let gql = null;
+  if (!TOKEN) {
+    console.warn('GITHUB_TOKEN not set: contribution stats need the GraphQL API.');
+    return null;
+  }
 
+  let gql;
   try {
-    [user, repos, events, gql] = await Promise.all([
-      fetchJson(`https://api.github.com/users/${USERNAME}`),
-      fetchJson(`https://api.github.com/users/${USERNAME}/repos?per_page=100&type=owner`),
-      fetchJson(`https://api.github.com/users/${USERNAME}/events/public?per_page=100`).catch(() => []),
-      fetchGraphQLStats(USERNAME).catch(() => null),
-    ]);
+    gql = await fetchGraphQLStats(USERNAME);
   } catch (err) {
-    console.warn(`Warning: Live GitHub fetch failed (${err.message}). Using fallback stats.`);
+    console.warn(`GitHub GraphQL fetch failed: ${err.message}`);
+    return null;
+  }
+  const contrib = gql?.contributionsCollection;
+  if (!gql || !contrib?.contributionCalendar) {
+    console.warn('GitHub GraphQL returned no contribution data.');
+    return null;
   }
 
-  const publicRepos = gql?.repositories?.totalCount ?? user?.public_repos ?? 52;
-  const followers = gql?.followers?.totalCount ?? user?.followers ?? 13;
-
-  const repoNodes = gql?.repositories?.nodes ?? repos ?? [];
+  const repoNodes = gql.repositories?.nodes ?? [];
   const repoMap = {};
-  for (const r of repoNodes) {
-    if (r?.name) {
-      repoMap[r.name.toLowerCase()] = {
-        stars: r.stargazerCount ?? r.stargazers_count ?? 0,
-        forks: r.forkCount ?? r.forks_count ?? 0,
-      };
-    }
-  }
-
-  const totalStars = repoNodes.reduce(
-    (sum, r) => sum + (r.stargazerCount ?? r.stargazers_count ?? 0),
-    0
-  );
-  const totalForks = repoNodes.reduce(
-    (sum, r) => sum + (r.forkCount ?? r.forks_count ?? 0),
-    0
-  );
-
   const langCounts = {};
+  let totalStars = 0;
+  let totalForks = 0;
   for (const r of repoNodes) {
-    const lang = r.primaryLanguage?.name || r.language;
+    repoMap[r.name.toLowerCase()] = { stars: r.stargazerCount, forks: r.forkCount };
+    totalStars += r.stargazerCount;
+    totalForks += r.forkCount;
+    const lang = r.primaryLanguage?.name;
     if (lang) langCounts[lang] = (langCounts[lang] || 0) + 1;
   }
-  const topLang =
-    Object.entries(langCounts).sort((a, b) => b[1] - a[1])[0]?.[0] || 'Python';
-
-  const recentPushCommits = Array.isArray(events)
-    ? events
-        .filter((e) => e.type === 'PushEvent')
-        .reduce((sum, e) => sum + (e.payload?.commits?.length || 1), 0)
-    : 0;
-
-  const yearlyContributions =
-    gql?.contributionsCollection?.contributionCalendar?.totalContributions ??
-    Math.max(recentPushCommits * 6, publicRepos * 14);
-
-  const commits =
-    gql?.contributionsCollection?.totalCommitContributions ??
-    Math.max(recentPushCommits, Math.round(yearlyContributions * 0.78));
-
-  const prs =
-    gql?.contributionsCollection?.totalPullRequestContributions ??
-    (Array.isArray(events)
-      ? events.filter((e) => e.type === 'PullRequestEvent').length
-      : 4);
-
-  const issues =
-    gql?.contributionsCollection?.totalIssueContributions ??
-    (Array.isArray(events)
-      ? events.filter((e) => e.type === 'IssuesEvent').length
-      : 3);
-
-  const streak = gql
-    ? computeStreak(gql.contributionsCollection?.contributionCalendar?.weeks)
-    : Math.min(30, Math.max(3, Math.round(recentPushCommits / 2)));
+  const topLang = Object.entries(langCounts).sort((a, b) => b[1] - a[1])[0]?.[0] ?? 'n/a';
 
   return {
     username: USERNAME,
-    publicRepos,
-    followers,
+    publicRepos: gql.repositories.totalCount,
+    followers: gql.followers.totalCount,
     totalStars,
     totalForks,
     topLang,
-    yearlyContributions,
-    commits,
-    prs,
-    issues,
-    streak,
+    yearlyContributions: contrib.contributionCalendar.totalContributions,
+    commits: contrib.totalCommitContributions,
+    prs: contrib.totalPullRequestContributions,
+    issues: contrib.totalIssueContributions,
+    streak: computeStreak(contrib.contributionCalendar.weeks),
     repoMap,
-    updatedAt: new Date().toISOString().replace('T', ' ').slice(0, 16) + ' UTC',
   };
 }
 
@@ -187,14 +134,6 @@ function escapeXml(str) {
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;')
     .replace(/'/g, '&apos;');
-}
-
-function loadBase64Image(filePath) {
-  if (!fs.existsSync(filePath)) {
-    throw new Error(`Missing character image: ${filePath}`);
-  }
-  const buf = fs.readFileSync(filePath);
-  return `data:image/jpeg;base64,${buf.toString('base64')}`;
 }
 
 function buildBattleMetrics(stats) {
@@ -310,13 +249,68 @@ function generateSixPathsNodes(activeCount) {
     .join('\n      ');
 }
 
-function renderHeroBattleSVG(stats, metrics, painDataUri, jinwooDataUri) {
+// Original vector emblems drawn inside each portrait frame. They replace the
+// copyrighted character art the card used to embed.
+function renderGravityWellEmblem(cx, cy) {
+  const rings = [118, 96, 76, 58, 42, 28]
+    .map(
+      (r, i) =>
+        `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${i % 2 ? '#c084fc' : '#f43f5e'}" stroke-width="${(1.8 - i * 0.15).toFixed(2)}" stroke-opacity="${(0.25 + i * 0.1).toFixed(2)}">
+        <animate attributeName="r" values="${r};${r - 6};${r}" dur="${(3 + i * 0.4).toFixed(1)}s" repeatCount="indefinite"/>
+      </circle>`
+    )
+    .join('\n      ');
+  const debris = [0, 60, 120, 180, 240, 300]
+    .map((deg, i) => {
+      const rad = (deg * Math.PI) / 180;
+      const x = Math.round(cx + Math.cos(rad) * 104);
+      const y = Math.round(cy + Math.sin(rad) * 104);
+      const s = 5 + (i % 3) * 2;
+      return `<polygon points="${x - s},${y} ${x},${y - s} ${x + s},${y + 2} ${x + 1},${y + s}" fill="#1e0b1f" stroke="#fb7185" stroke-width="0.9"/>`;
+    })
+    .join('\n        ');
+  return `<g>
+      <rect x="${cx - 145}" y="${cy - 165}" width="290" height="330" fill="#0b0410"/>
+      ${rings}
+      <g>
+        ${debris}
+        <animateTransform attributeName="transform" type="rotate" from="0 ${cx} ${cy}" to="360 ${cx} ${cy}" dur="26s" repeatCount="indefinite"/>
+      </g>
+      <circle cx="${cx}" cy="${cy}" r="16" fill="#020103" stroke="#fda4af" stroke-width="1.6" filter="url(#glowSoft)"/>
+      <circle cx="${cx}" cy="${cy}" r="5" fill="#fb7185"/>
+    </g>`;
+}
+
+function renderShadowSigilEmblem(cx, cy) {
+  const mist = [0, 1, 2, 3, 4]
+    .map((i) => {
+      const x = cx - 100 + i * 50;
+      const dur = (3.2 + i * 0.5).toFixed(1);
+      return `<ellipse cx="${x}" cy="${cy + 120}" rx="46" ry="18" fill="#7c3aed" fill-opacity="0.18">
+        <animate attributeName="cy" values="${cy + 125};${cy + 95};${cy + 125}" dur="${dur}s" repeatCount="indefinite"/>
+      </ellipse>`;
+    })
+    .join('\n      ');
+  return `<g>
+      <rect x="${cx - 145}" y="${cy - 165}" width="290" height="330" fill="#03060f"/>
+      ${mist}
+      <polygon points="${cx},${cy - 118} ${cx + 18},${cy - 20} ${cx},${cy + 70} ${cx - 18},${cy - 20}" fill="#0b1226" stroke="#38bdf8" stroke-width="2" filter="url(#glowSoft)"/>
+      <polygon points="${cx - 30},${cy - 60} ${cx - 44},${cy + 10} ${cx - 26},${cy + 50} ${cx - 22},${cy - 6}" fill="#0b1226" stroke="#8b5cf6" stroke-width="1.5"/>
+      <polygon points="${cx + 30},${cy - 60} ${cx + 44},${cy + 10} ${cx + 26},${cy + 50} ${cx + 22},${cy - 6}" fill="#0b1226" stroke="#8b5cf6" stroke-width="1.5"/>
+      <line x1="${cx - 56}" y1="${cy + 40}" x2="${cx + 56}" y2="${cy + 40}" stroke="#38bdf8" stroke-width="1.4" stroke-opacity="0.7"/>
+      <circle cx="${cx}" cy="${cy - 30}" r="6" fill="#38bdf8" filter="url(#glowSoft)">
+        <animate attributeName="opacity" values="0.5;1;0.5" dur="2.4s" repeatCount="indefinite"/>
+      </circle>
+    </g>`;
+}
+
+function renderHeroBattleSVG(stats, metrics) {
   const clashX = Math.round(470 + ((metrics.painShare - 28) / 44) * 260);
   const rainSvg = generateRainLines();
   const emberSvg = generateShadowEmbers();
   const pathsSvg = generateSixPathsNodes(metrics.pathsActive);
 
-  return `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1200 620" width="1200" height="620" role="img" aria-label="Futuristic Pain vs Sung Jin-Woo Live GitHub War for ${escapeXml(stats.username)}">
+  return `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1200 620" width="1200" height="620" role="img" aria-label="Live GitHub stats for ${escapeXml(stats.username)}: ${stats.publicRepos} public repos, ${stats.totalStars} stars, ${stats.commits} commits and ${stats.yearlyContributions} contributions in the last year, ${stats.streak}-day streak">
   <defs>
     <linearGradient id="bgArena" x1="0%" y1="0%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="#09030a"/>
@@ -399,7 +393,7 @@ function renderHeroBattleSVG(stats, metrics, painDataUri, jinwooDataUri) {
   <style>
     .title { font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; font-weight: 800; letter-spacing: 1.6px; }
     .mono { font-family: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', monospace; }
-    .pulse-ring { animation: pulseRing 2.5s ease-out infinite; transform-origin: center; }
+    .pulse-ring { animation: pulseRing 2.5s ease-out infinite; transform-box: fill-box; transform-origin: center; }
     .float-hud { animation: floatHud 3.8s ease-in-out infinite; }
     @keyframes pulseRing {
       0% { transform: scale(0.85); opacity: 0.9; }
@@ -408,6 +402,9 @@ function renderHeroBattleSVG(stats, metrics, painDataUri, jinwooDataUri) {
     @keyframes floatHud {
       0%, 100% { transform: translateY(0px); }
       50% { transform: translateY(-4px); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .pulse-ring, .float-hud { animation: none; }
     }
   </style>
 
@@ -439,7 +436,7 @@ function renderHeroBattleSVG(stats, metrics, painDataUri, jinwooDataUri) {
         <animateTransform attributeName="transform" type="rotate" from="360 197 283" to="0 197 283" dur="30s" repeatCount="indefinite"/>
       </circle>
 
-      <image href="${painDataUri}" x="52" y="118" width="290" height="330" preserveAspectRatio="xMidYMid slice" clip-path="url(#painPortraitClip)"/>
+      <g clip-path="url(#painPortraitClip)">${renderGravityWellEmblem(197, 283)}</g>
 
       <rect x="52" y="118" width="290" height="32" fill="url(#scanlineGrad)" clip-path="url(#painPortraitClip)" opacity="0.55">
         <animate attributeName="y" values="90;450;90" dur="4.8s" repeatCount="indefinite"/>
@@ -462,7 +459,7 @@ function renderHeroBattleSVG(stats, metrics, painDataUri, jinwooDataUri) {
         <animateTransform attributeName="transform" type="rotate" from="0 1003 283" to="360 1003 283" dur="30s" repeatCount="indefinite"/>
       </circle>
 
-      <image href="${jinwooDataUri}" x="858" y="118" width="290" height="330" preserveAspectRatio="xMidYMid slice" clip-path="url(#jinwooPortraitClip)"/>
+      <g clip-path="url(#jinwooPortraitClip)">${renderShadowSigilEmblem(1003, 283)}</g>
 
       <rect x="858" y="118" width="290" height="32" fill="url(#scanlineGrad)" clip-path="url(#jinwooPortraitClip)" opacity="0.55">
         <animate attributeName="y" values="450;90;450" dur="4.8s" repeatCount="indefinite"/>
@@ -475,17 +472,17 @@ function renderHeroBattleSVG(stats, metrics, painDataUri, jinwooDataUri) {
       <text x="1003" y="451" text-anchor="middle" fill="#7dd3fc" font-size="11.5" class="mono" font-weight="700">SHADOW MONARCH // ARISE</text>
     </g>
 
-    <g transform="translate(650, 132)" class="float-hud">
+    <g transform="translate(650, 132)"><g class="float-hud">
       <rect x="0" y="0" width="195" height="58" rx="7" fill="#050b1f" fill-opacity="0.88" stroke="#38bdf8" stroke-width="1.2"/>
       <text x="12" y="21" fill="#38bdf8" font-size="10.5" class="mono" font-weight="700">[SYSTEM] MONARCH</text>
       <text x="12" y="42" fill="#e2e8f0" font-size="12" class="mono">LVL ${metrics.monarchLevel} · ARISE ${metrics.shadowCount}</text>
-    </g>
+    </g></g>
 
-    <g transform="translate(355, 132)" class="float-hud">
+    <g transform="translate(355, 132)"><g class="float-hud">
       <rect x="0" y="0" width="195" height="58" rx="7" fill="#140510" fill-opacity="0.88" stroke="#f43f5e" stroke-width="1.2"/>
       <text x="12" y="21" fill="#fb7185" font-size="10.5" class="mono" font-weight="700">[RINNEGAN] PATHS</text>
       <text x="12" y="42" fill="#f8fafc" font-size="12" class="mono">ACTIVE ${metrics.pathsActive}/6 · REPOS ${stats.publicRepos}</text>
-    </g>
+    </g></g>
 
     <g transform="translate(${clashX}, 290)">
       <line x1="${344 - clashX}" y1="0" x2="0" y2="0" stroke="#f43f5e" stroke-width="4.5" stroke-opacity="0.8" filter="url(#glowStrong)">
@@ -528,7 +525,6 @@ function renderHeroBattleSVG(stats, metrics, painDataUri, jinwooDataUri) {
       <rect x="0" y="0" width="1152" height="80" rx="12" fill="url(#hudGlass)" stroke="#334155" stroke-width="1.2"/>
 
       <text x="22" y="24" fill="#f8fafc" font-size="12" class="mono">⚡ ${metrics.battleLog}</text>
-      <text x="1130" y="24" text-anchor="end" fill="#94a3b8" font-size="10.5" class="mono">SYNCED: ${escapeXml(stats.updatedAt)}</text>
 
       <g transform="translate(22, 38)">
         <rect x="0" y="0" width="175" height="28" rx="6" fill="#1e293b" fill-opacity="0.7" stroke="#fb7185" stroke-opacity="0.5"/>
@@ -553,74 +549,6 @@ function renderHeroBattleSVG(stats, metrics, painDataUri, jinwooDataUri) {
 
     <rect x="6" y="6" width="1188" height="608" rx="18" fill="none" stroke="#475569" stroke-opacity="0.6" stroke-width="1.5"/>
   </g>
-</svg>
-`;
-}
-
-function renderSystemIdentitySVG(stats, metrics) {
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 265" width="1200" height="265" role="img" aria-label="System Identity and Active Quests HUD">
-  <defs>
-    <linearGradient id="idBg" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#09030a"/>
-      <stop offset="50%" stop-color="#0a0818"/>
-      <stop offset="100%" stop-color="#030612"/>
-    </linearGradient>
-    <linearGradient id="idCardLeft" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#150712" stop-opacity="0.95"/>
-      <stop offset="100%" stop-color="#070510" stop-opacity="0.98"/>
-    </linearGradient>
-    <linearGradient id="idCardRight" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#050b1f" stop-opacity="0.95"/>
-      <stop offset="100%" stop-color="#040614" stop-opacity="0.98"/>
-    </linearGradient>
-    <filter id="idGlow" x="-20%" y="-20%" width="140%" height="140%">
-      <feGaussianBlur stdDeviation="2.5" result="blur"/>
-      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
-    </filter>
-  </defs>
-  <style>
-    .h { font-family: 'Segoe UI', system-ui, sans-serif; font-weight: 800; letter-spacing: 1.4px; }
-    .b { font-family: 'Segoe UI', system-ui, sans-serif; font-weight: 500; }
-    .m { font-family: 'JetBrains Mono', 'Fira Code', monospace; }
-  </style>
-
-  <rect x="4" y="4" width="1192" height="257" rx="16" fill="url(#idBg)" stroke="#334155" stroke-width="1.2"/>
-
-  <!-- LEFT MODULE: RINNEGAN // ENGINEERING PHILOSOPHY -->
-  <polygon points="24,20 568,20 584,36 584,230 568,245 24,245 14,235 14,30" fill="url(#idCardLeft)" stroke="#f43f5e" stroke-width="1.5"/>
-  <rect x="28" y="34" width="6" height="22" rx="2" fill="#f43f5e" filter="url(#idGlow)"/>
-  <text x="44" y="50" fill="#fb7185" font-size="14" class="m" font-weight="700">[RINNEGAN // CORE PHILOSOPHY]</text>
-  <text x="566" y="49" text-anchor="end" fill="#c084fc" font-size="11" class="m">CLASS: AI SYSTEMS</text>
-
-  <text x="32" y="88" fill="#f8fafc" font-size="14.5" class="b">CS graduate &amp; Software Engineer specializing in <tspan fill="#fb7185" font-weight="700">LLM systems</tspan>,</text>
-  <text x="32" y="112" fill="#f8fafc" font-size="14.5" class="b"><tspan fill="#c084fc" font-weight="700">autonomous agents</tspan>, and <tspan fill="#38bdf8" font-weight="700">resilient full-stack architectures</tspan>.</text>
-
-  <text x="32" y="152" fill="#cbd5e1" font-size="13.5" class="b">I care less about "calling an API" and more about <tspan fill="#f8fafc" font-weight="700">how models work</tspan></text>
-  <text x="32" y="176" fill="#cbd5e1" font-size="13.5" class="b"><tspan fill="#f8fafc" font-weight="700">under the hood</tspan>, how they are orchestrated, and how they behave in prod.</text>
-
-  <rect x="32" y="200" width="530" height="28" rx="6" fill="#1f0a18" stroke="#f43f5e" stroke-opacity="0.45"/>
-  <text x="46" y="218" fill="#fda4af" font-size="11.5" class="m">DOMAIN: Transformer Math · Agentic Orchestration · Production Systems</text>
-
-  <!-- RIGHT MODULE: [SYSTEM] // ACTIVE QUESTS -->
-  <polygon points="616,20 1176,20 1186,30 1186,235 1176,245 616,245 600,230 600,36" fill="url(#idCardRight)" stroke="#38bdf8" stroke-width="1.5"/>
-  <rect x="616" y="34" width="6" height="22" rx="2" fill="#38bdf8" filter="url(#idGlow)"/>
-  <text x="632" y="50" fill="#38bdf8" font-size="14" class="m" font-weight="700">[SYSTEM // ACTIVE QUESTS]</text>
-  <text x="1168" y="49" text-anchor="end" fill="#a855f7" font-size="11" class="m">LVL ${metrics.monarchLevel} · @${escapeXml(stats.username)}</text>
-
-  <circle cx="626" cy="85" r="4" fill="#38bdf8"/>
-  <text x="640" y="90" fill="#f8fafc" font-size="13.5" class="b"><tspan fill="#38bdf8" font-weight="700">Flagship Mobile:</tspan> FastBeat (Kotlin/Media3), Chronos, DayVault, Remote</text>
-
-  <circle cx="626" cy="121" r="4" fill="#a855f7"/>
-  <text x="640" y="126" fill="#f8fafc" font-size="13.5" class="b"><tspan fill="#c084fc" font-weight="700">Full-Stack &amp; Cloud:</tspan> FilmRave (NestJS/Prisma/Cloud Run), Next.js 16</text>
-
-  <circle cx="626" cy="157" r="4" fill="#38bdf8"/>
-  <text x="640" y="162" fill="#f8fafc" font-size="13.5" class="b"><tspan fill="#38bdf8" font-weight="700">AI &amp; LLM Systems:</tspan> Transformer math, agentic orchestration, MCP</text>
-
-  <circle cx="626" cy="193" r="4" fill="#34d399"/>
-  <text x="640" y="198" fill="#f8fafc" font-size="13.5" class="b"><tspan fill="#34d399" font-weight="700">Security &amp; Quality:</tspan> AES-256-GCM, TLS TOFU pinning, RLS, ADRs</text>
-
-  <line x1="618" y1="224" x2="1166" y2="224" stroke="#38bdf8" stroke-opacity="0.25" stroke-dasharray="4 4"/>
-  <text x="618" y="237" fill="#7dd3fc" font-size="10.5" class="m">STATUS: ACTIVE  •  SHADOWS: ${metrics.shadowCount}  •  PATHS: ${metrics.pathsActive}/6</text>
 </svg>
 `;
 }
@@ -676,53 +604,45 @@ function renderProjectCardSVG(card, stats) {
 `;
 }
 
-function renderTechArsenalSVG() {
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 225" width="1200" height="225" role="img" aria-label="Core Toolbox Skill Tree HUD">
-  <defs>
-    <linearGradient id="taBg" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#09030a"/>
-      <stop offset="50%" stop-color="#0b071a"/>
-      <stop offset="100%" stop-color="#030612"/>
-    </linearGradient>
-  </defs>
-  <style>
-    .m { font-family: 'JetBrains Mono', 'Fira Code', monospace; }
-    .b { font-family: 'Segoe UI', system-ui, sans-serif; font-weight: 500; }
-  </style>
-
-  <rect x="4" y="4" width="1192" height="217" rx="16" fill="url(#taBg)" stroke="#334155" stroke-width="1.2"/>
-  <text x="26" y="34" fill="#f8fafc" font-size="13" class="m" font-weight="700">[MONARCH ARSENAL // CORE SKILL TREE]</text>
-  <text x="1174" y="34" text-anchor="end" fill="#94a3b8" font-size="11" class="m">RANK: S-TIER ENGINEER</text>
-
-  <!-- Module 1 -->
-  <polygon points="24,52 384,52 396,64 396,195 384,207 24,207 14,197 14,62" fill="#130613" stroke="#f43f5e" stroke-width="1.4"/>
-  <text x="30" y="78" fill="#fb7185" font-size="12.5" class="m" font-weight="700">01 // AI, LLMs &amp; DATA</text>
-  <text x="30" y="106" fill="#e2e8f0" font-size="12.5" class="b">• Neural nets, backprop, attention math</text>
-  <text x="30" y="130" fill="#e2e8f0" font-size="12.5" class="b">• Agentic workflows, MCP, scikit-learn</text>
-  <text x="30" y="154" fill="#e2e8f0" font-size="12.5" class="b">• Python, NumPy, Pandas, FastAPI, Ollama</text>
-  <text x="30" y="186" fill="#fda4af" font-size="11" class="m">AFFINITY: RINNEGAN // RESEARCH</text>
-
-  <!-- Module 2 -->
-  <polygon points="418,52 778,52 790,64 790,195 778,207 418,207 408,197 408,62" fill="#070a1c" stroke="#c084fc" stroke-width="1.4"/>
-  <text x="424" y="78" fill="#c084fc" font-size="12.5" class="m" font-weight="700">02 // MOBILE &amp; DESKTOP</text>
-  <text x="424" y="106" fill="#e2e8f0" font-size="12.5" class="b">• Kotlin 2.2, Jetpack Compose, Media3, Hilt</text>
-  <text x="424" y="130" fill="#e2e8f0" font-size="12.5" class="b">• Flutter 3, Riverpod 3, Provider, Drift, ObjectBox</text>
-  <text x="424" y="154" fill="#e2e8f0" font-size="12.5" class="b">• MVVM, Clean Arch, AES-GCM, mDNS/SSDP</text>
-  <text x="424" y="186" fill="#d8b4fe" font-size="11" class="m">AFFINITY: SHADOW // EXECUTION</text>
-
-  <!-- Module 3 -->
-  <polygon points="812,52 1172,52 1184,64 1184,195 1172,207 812,207 802,197 802,62" fill="#050b1f" stroke="#38bdf8" stroke-width="1.4"/>
-  <text x="818" y="78" fill="#38bdf8" font-size="12.5" class="m" font-weight="700">03 // FULL-STACK &amp; CLOUD</text>
-  <text x="818" y="106" fill="#e2e8f0" font-size="12.5" class="b">• Next.js 16, React 19, Tailwind v4, Vitest</text>
-  <text x="818" y="130" fill="#e2e8f0" font-size="12.5" class="b">• NestJS, Express 5, Prisma, Socket.IO, ffmpeg</text>
-  <text x="818" y="154" fill="#e2e8f0" font-size="12.5" class="b">• Postgres, SQLite, Supabase RLS, Cloud Run</text>
-  <text x="818" y="186" fill="#7dd3fc" font-size="11" class="m">AFFINITY: MONARCH // INFRA</text>
-</svg>
-`;
-}
-
 const PROJECT_CARDS = [
-  // 02 // AI, ML & KNOWLEDGE SYSTEMS
+  // AI, AGENTS & ML. Only public repositories get a card; private work is
+  // listed (unlinked) in the README architecture table instead.
+  {
+    file: 'paw.svg',
+    repoKey: 'PAW',
+    faction: 'pain',
+    rank: 'S-RANK',
+    title: '🤖 PAW',
+    subtitle: '[SYSTEM] LOCAL-FIRST MULTI-AGENT ASSISTANT',
+    pattern: 'ARCH: Agent Crew · Layered Memory · Gateway',
+    line1: 'Personal agent workbench: desktop app, API,',
+    line2: 'vector memory and pluggable local/cloud LLMs.',
+    stack: 'FastAPI · LiteLLM · Qdrant · Ollama · Tauri',
+  },
+  {
+    file: 'agent-cinema.svg',
+    repoKey: 'agent-cinema',
+    faction: 'pain',
+    rank: 'S-RANK',
+    title: '🎞️ Agentic Cinema',
+    subtitle: '[SYSTEM] SCREENPLAY ANALYSIS AGENT',
+    pattern: 'ARCH: ADK Agent · ClickHouse MCP · Cloud Run',
+    line1: 'Maps a draft against a film corpus; every',
+    line2: 'number comes from live SQL, never the LLM.',
+    stack: 'Gemini (Vertex ADK) · ClickHouse · MCP',
+  },
+  {
+    file: 'dtriage.svg',
+    repoKey: 'dtriage',
+    faction: 'pain',
+    rank: 'A-RANK',
+    title: '🗂️ dtriage',
+    subtitle: '[SYSTEM] DOWNLOADS TRIAGE DAEMON',
+    pattern: 'ARCH: Local Daemon · Dry-Run by Default',
+    line1: 'Rust background agent that sorts downloads',
+    line2: 'with rules + optional LLM suggestions.',
+    stack: 'Rust · SQLite · OS Keyring · LLM',
+  },
   {
     file: 'dl-algorithms.svg',
     repoKey: 'DL_Algorithms',
@@ -735,44 +655,8 @@ const PROJECT_CARDS = [
     line2: 'implemented from scratch without frameworks.',
     stack: 'Python · NumPy · Jupyter',
   },
-  {
-    file: 'icm-fraud.svg',
-    repoKey: 'ICM_Fraud_Detection',
-    faction: 'pain',
-    rank: 'A-RANK',
-    title: '💳 ICM_Fraud_Detection',
-    subtitle: '[SCROLL] FINANCIAL FRAUD PIPELINE',
-    pattern: 'PATTERN: Imbalanced Classification · Tuning',
-    line1: 'End-to-end fraud detection pipeline with',
-    line2: 'precision/recall trade-off optimization.',
-    stack: 'Python · scikit-learn · Pandas',
-  },
-  {
-    file: 'diabetes-prediction.svg',
-    repoKey: 'Diabetes-Prediction',
-    faction: 'pain',
-    rank: 'A-RANK',
-    title: '🩺 Diabetes-Prediction',
-    subtitle: '[SCROLL] APPLIED HEALTHCARE ML',
-    pattern: 'PATTERN: Feature Pipeline · Explainability',
-    line1: 'Risk classification pipeline with class',
-    line2: 'imbalance handling & model interpretability.',
-    stack: 'Python · scikit-learn · EDA',
-  },
-  {
-    file: 'aj-knowledge-repo.svg',
-    repoKey: 'AJ_knowledge_repo',
-    faction: 'pain',
-    rank: 'S-RANK',
-    title: '🧠 AJ_knowledge_repo',
-    subtitle: '[SYSTEM] POLYGLOT LAB & DOCS OS',
-    pattern: 'PATTERN: ADRs · Standardized Portfolio Spec',
-    line1: 'Centralized AI/LLM research hub & engineering',
-    line2: 'knowledge base across all product repos.',
-    stack: 'Markdown · Python · Architecture ADRs',
-  },
 
-  // 03 // FLAGSHIP MOBILE & DESKTOP PRODUCTS
+  // MOBILE & DESKTOP
   {
     file: 'fastbeat.svg',
     repoKey: 'FastBeat',
@@ -792,7 +676,7 @@ const PROJECT_CARDS = [
     rank: 'S-RANK',
     title: '⏱️ Chronos Planner',
     subtitle: '[QUEST] ENERGY-AWARE TIME MANAGER',
-    pattern: 'ARCH: Clean Arch · Drift DAO · 17 ADRs',
+    pattern: 'ARCH: Clean Arch · Drift DAO · 21 ADRs',
     line1: 'Cross-platform planner with OS alarms,',
     line2: 'energy time-blocking & receipt OCR returns.',
     stack: 'Flutter 3 · Dart · Provider · Drift',
@@ -803,10 +687,10 @@ const PROJECT_CARDS = [
     faction: 'jinwoo',
     rank: 'S-RANK',
     title: '🔐 DayVault',
-    subtitle: '[QUEST] ZERO-KNOWLEDGE JOURNAL OS',
+    subtitle: '[QUEST] LOCAL-FIRST ENCRYPTED JOURNAL',
     pattern: 'ARCH: Feature-Layered · AES-256-GCM',
-    line1: 'Encrypted quantified-self journal with',
-    line2: 'PBKDF2 keys, biometrics & local ObjectBox.',
+    line1: 'Journal sealed with AES-GCM under PBKDF2',
+    line2: 'PIN keys; biometric PIN recovery; ObjectBox.',
     stack: 'Flutter 3 · Riverpod 3 · ObjectBox · Crypto',
   },
   {
@@ -846,7 +730,7 @@ const PROJECT_CARDS = [
     stack: 'Flutter 3 · Dart · Riverpod 2',
   },
 
-  // 04 // FULL-STACK WEB & REAL-TIME SYSTEMS
+  // WEB
   {
     file: 'portifolio.svg',
     repoKey: 'portifolio',
@@ -860,30 +744,6 @@ const PROJECT_CARDS = [
     stack: 'Next.js 16 · React 19 · Tailwind v4 · Vitest',
   },
   {
-    file: 'rsvp-portals.svg',
-    repoKey: 'rsvp',
-    faction: 'web',
-    rank: 'S-RANK',
-    title: '🎟️ Event RSVP & Check-in',
-    subtitle: '[WEB] EVENT PORTAL & QR CHECK-IN',
-    pattern: 'ARCH: Supabase RLS/RPC · Server Actions',
-    line1: 'Community event portal & door check-in',
-    line2: 'with locked-down DB functions & analytics.',
-    stack: 'React · Next.js 16 · Supabase · SQLite',
-  },
-  {
-    file: 'partystream.svg',
-    repoKey: null,
-    faction: 'web',
-    rank: 'LOCAL',
-    title: '🍿 PartyStream',
-    subtitle: '[WEB] SYNCED PRIVATE WATCH PARTY',
-    pattern: 'ARCH: Host-First Monolith · WS State Sync',
-    line1: 'Self-hosted synchronized movie streaming',
-    line2: 'with live chat, reactions & subtitle support.',
-    stack: 'Express 5 · Socket.IO · SQLite · ffmpeg',
-  },
-  {
     file: 'repopulse.svg',
     repoKey: 'RepoPulse',
     faction: 'web',
@@ -895,44 +755,22 @@ const PROJECT_CARDS = [
     line2: 'health dashboard with OAuth integration.',
     stack: 'Next.js 14 · NextAuth · Zustand',
   },
-  {
-    file: 'vriend-designs.svg',
-    repoKey: 'VriendDesigns',
-    faction: 'web',
-    rank: 'A-RANK',
-    title: '✨ Vriend Designs',
-    subtitle: '[WEB] CLIENT PRODUCT SHOWCASE',
-    pattern: 'ARCH: App Router · Motion-Driven UI',
-    line1: 'Responsive modern brand and product',
-    line2: 'showcase engineered for Vriend Design.',
-    stack: 'Next.js 16 · React 19 · Framer Motion',
-  },
 ];
 
 async function main() {
-  const [stats, painDataUri, jinwooDataUri] = await Promise.all([
-    gatherGitHubStats(),
-    Promise.resolve(loadBase64Image(PAIN_IMG_PATH)),
-    Promise.resolve(loadBase64Image(JINWOO_IMG_PATH)),
-  ]);
+  const stats = await gatherGitHubStats();
+  if (!stats) {
+    // Keep the last published SVGs rather than overwrite them with guesses.
+    console.warn('No live stats; leaving existing SVGs unchanged.');
+    return;
+  }
   const metrics = buildBattleMetrics(stats);
 
-  fs.mkdirSync(OUT_DIR, { recursive: true });
   fs.mkdirSync(CARDS_DIR, { recursive: true });
 
   fs.writeFileSync(
     path.join(OUT_DIR, 'pain-vs-jinwoo.svg'),
-    renderHeroBattleSVG(stats, metrics, painDataUri, jinwooDataUri),
-    'utf8'
-  );
-  fs.writeFileSync(
-    path.join(OUT_DIR, 'system-identity.svg'),
-    renderSystemIdentitySVG(stats, metrics),
-    'utf8'
-  );
-  fs.writeFileSync(
-    path.join(OUT_DIR, 'tech-arsenal.svg'),
-    renderTechArsenalSVG(),
+    renderHeroBattleSVG(stats, metrics),
     'utf8'
   );
 
@@ -944,7 +782,7 @@ async function main() {
     );
   }
 
-  console.log(`Generated full anime HUD suite for @${stats.username} (${metrics.leader})`);
+  console.log(`Generated HUD for @${stats.username} (${metrics.leader})`);
   console.log(
     `Stats -> Repos: ${stats.publicRepos}, Stars: ${stats.totalStars}, Commits: ${stats.commits}, Contribs(1Y): ${stats.yearlyContributions}, Followers: ${stats.followers}, TopLang: ${stats.topLang}`
   );
